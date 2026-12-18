@@ -6,7 +6,7 @@
   <title>Muneeb - Home</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./favicon.png" />
-  <link rel="preload" as="image" href="./images/portrait.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="./images/portrait.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1507,8 +1507,9 @@
     .wasilah-screens {
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      max-width: 820px;
+      align-items: center;
+      gap: 20px;
+      max-width: 880px;
       margin: 0 auto 28px;
     }
 
@@ -1523,8 +1524,10 @@
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 16px;
+      max-width: 960px;
       margin: 0 auto 30px;
       align-items: center;
+      justify-items: center;
     }
 
     .nomnom-screens img {
@@ -1536,23 +1539,29 @@
 
     .peetsuh-screens {
       display: grid;
-      grid-template-columns: 1.5fr 0.75fr 0.75fr;
-      gap: 14px;
-      margin: 0 auto 14px;
+      grid-template-columns: 1.45fr 0.78fr 0.78fr;
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto 16px;
+      align-items: center;
+      justify-items: center;
     }
 
     .peetsuh-screens-bottom {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      max-width: 960px;
       margin: 0 auto 28px;
+      align-items: center;
+      justify-items: center;
     }
 
     .peetsuh-screens img,
     .peetsuh-screens-bottom img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      object-fit: contain;
       border-radius: 10px;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -2391,6 +2400,183 @@
       background: var(--home-rose);
       border-color: var(--home-rose);
     }
+
+    /* Desktop Editorial Component Rules (Centered & Aligned) */
+    .status-badge {
+      display: inline-block;
+      padding: 3px 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #A7B0C6;
+      border-bottom: 1px solid #3C4257;
+      vertical-align: middle;
+    }
+    .status-badge .dot { display: none; }
+
+    .tile-ongoing-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 8px;
+      border-radius: 3px;
+      background: #14161E;
+      border: 1px solid #383D4F;
+      color: #E2E6F0;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .app-jump-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 28px;
+      padding: 10px 0 6px;
+      border-top: 1px solid #1C3566;
+      border-bottom: 1px solid #1C3566;
+      margin: 8px 0 36px;
+    }
+    .app-jump-btn {
+      text-align: left;
+      padding: 12px 2px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #132852;
+      color: rgba(232, 242, 255, 0.82);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 180ms ease, padding-left 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+    .app-jump-btn:hover {
+      color: #FFD23F;
+      padding-left: 8px;
+      border-bottom-color: #FFD23F;
+    }
+
+    .app-section-banner {
+      margin: 28px 0 12px;
+      padding: 18px 0 14px;
+      background: transparent;
+      border-bottom: 1px solid #213D73;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .app-section-banner h2 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFD23F;
+    }
+    .app-section-banner span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #B8D4F5;
+    }
+
+    .app-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto 28px;
+      align-items: center;
+      justify-items: center;
+    }
+    .app-two-col img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+    }
+
+    .cloud-diagram-wrap {
+      max-width: 960px;
+      margin: 0 auto 26px;
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .cloud-diagram-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    .emb-bullets-list {
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: rgba(242, 243, 247, 0.88);
+    }
+    .emb-bullets-list strong { color: #FFFFFF; }
+
+    .leadership-section {
+      max-width: 840px;
+      margin: 14px auto 64px;
+    }
+    .leadership-card {
+      background: transparent;
+      border-top: 1px solid #223059;
+      border-bottom: 1px solid #223059;
+      padding: 32px 0;
+    }
+    .leadership-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .leadership-role {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .leadership-sub {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #93B4E8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .leadership-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.68;
+      color: #E2E8F8;
+    }
+    .leadership-list strong { color: #FFFFFF; }
 
     /* ============ RESPONSIVE BREAKPOINTS & COMPACT MOBILE MODE ============ */
     @media (max-width: 1024px) {
@@ -3269,7 +3455,7 @@
                 <div class="browser-url-line"></div>
               </div>
               <div class="browser-photo-wrap">
-                <img src="./images/portrait.webp" fetchpriority="high" decoding="async" alt="Portrait of M Muneeb Javed" class="zoomable" data-caption="M Muneeb Javed - Computer Engineer" />
+                <img src="./images/portrait.jpg" fetchpriority="high" decoding="async" alt="Portrait of M Muneeb Javed" class="zoomable" data-caption="M Muneeb Javed - Computer Engineer" />
               </div>
               <div class="browser-dob">DOB: 04-11-2004</div>
             </div>
@@ -3314,7 +3500,7 @@
     <section class="profile-summary">
       <div class="container">
         <div class="summary-header">
-          <img class="summary-blob" src="./images/summary_blob.webp" loading="lazy" decoding="async" alt="" aria-hidden="true" />
+          <img class="summary-blob" src="./images/summary_blob.png" loading="lazy" decoding="async" alt="" aria-hidden="true" />
           <h2 class="summary-title">Profile Summary</h2>
         </div>
 
@@ -3350,14 +3536,14 @@
       <!-- Error 4-0-4 Deep Dive Spotlight -->
       <article class="error404-spotlight flagship-top" id="error404-spotlight">
         <div class="error404-media">
-          <img class="zoomable" data-src="./images/game_error404_hero.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Error 4-0-4 liminal horror hallway screenshot" data-caption="Error 4-0-4 - 3D Liminal Corridor transitioning into 2D Breach Dimensions" />
+          <img class="zoomable" data-src="./images/game_error404_hero.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Error 4-0-4 liminal horror hallway screenshot" data-caption="Error 4-0-4 - 3D Liminal Corridor transitioning into 2D Breach Dimensions" />
 
           <div class="error404-actions">
             <button type="button" class="cert-btn" id="error404TrophyBtn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
               Winner Trophy &amp; Award
             </button>
-            <img id="error404TrophyImg" data-src="./images/game_trophy.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="GDG CodeRush 2026 Winner of Game Jam Trophy - Muhammad Muneeb Javed" style="display:none;" />
+            <img id="error404TrophyImg" data-src="./images/game_trophy.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="GDG CodeRush 2026 Winner of Game Jam Trophy - Muhammad Muneeb Javed" style="display:none;" />
 
             <a class="icon-action-btn" href="https://github.com/muneebjvd/error404" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -3399,7 +3585,7 @@
       <!-- Tilasmi - Ongoing 3D Retro Fantasy Adventure Spotlight -->
       <article class="error404-spotlight" id="tilasmi-spotlight">
         <div class="error404-media">
-          <img class="zoomable" data-src="./images/game_tilasmi.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Tilasmi - A 4:00 AM Retro Adventure key art" data-caption="Tilasmi - 3D Retro Fantasy Adventure Game (In Development, Unity URP)" />
+          <img class="zoomable" data-src="./images/game_tilasmi.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Tilasmi - A 4:00 AM Retro Adventure key art" data-caption="Tilasmi - 3D Retro Fantasy Adventure Game (In Development, Unity URP)" />
         </div>
 
         <div>
@@ -3428,49 +3614,49 @@
           </div>
 
           <div class="game-tile">
-            <img class="winner-badge-overlay" data-src="./images/game_winner_badge.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="1st Winner GDG CodeRush" />
-            <img class="tile-img zoomable" data-src="./images/game_error404_thumb.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Error 4-0-4 - 1st Prize Winner" data-caption="Error 4-0-4 - 1st Prize Winner, GDG CodeRush ITU Game Jam (2026)" />
+            <img class="winner-badge-overlay" data-src="./images/game_winner_badge.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="1st Winner GDG CodeRush" />
+            <img class="tile-img zoomable" data-src="./images/game_error404_thumb.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Error 4-0-4 - 1st Prize Winner" data-caption="Error 4-0-4 - 1st Prize Winner, GDG CodeRush ITU Game Jam (2026)" />
             <div class="game-tile-label">Error 4-0-4</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_pixelup.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Pixel Up game project" data-caption="Pixel Up - 2D Pixel Art Game Project" />
+            <img class="tile-img zoomable" data-src="./images/game_pixelup.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Pixel Up game project" data-caption="Pixel Up - 2D Pixel Art Game Project" />
             <div class="game-tile-label">Pixel Up</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_astro.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Astro-Dream game project" data-caption="Astro-Dream - 3D Game Project" />
+            <img class="tile-img zoomable" data-src="./images/game_astro.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Astro-Dream game project" data-caption="Astro-Dream - 3D Game Project" />
             <div class="game-tile-label">Astro-Dream</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_findmeal.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Find Meal game project" data-caption="Find Meal - 2D Game Project" />
+            <img class="tile-img zoomable" data-src="./images/game_findmeal.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Find Meal game project" data-caption="Find Meal - 2D Game Project" />
             <div class="game-tile-label">Find Meal</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_maze.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Minimalist 2D puzzle game" data-caption="Minimalist 2D Puzzle Mechanics Prototype" />
+            <img class="tile-img zoomable" data-src="./images/game_maze.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Minimalist 2D puzzle game" data-caption="Minimalist 2D Puzzle Mechanics Prototype" />
             <div class="game-tile-label">2D Puzzle Prototype</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_hockey.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Arcade paddle game" data-caption="2D Arcade Table Game Prototype" />
+            <img class="tile-img zoomable" data-src="./images/game_hockey.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Arcade paddle game" data-caption="2D Arcade Table Game Prototype" />
             <div class="game-tile-label">Arcade Table Game</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_dsa.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="DSA Playlist Project" data-caption="DSA Playlist Project" />
+            <img class="tile-img zoomable" data-src="./images/game_dsa.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="DSA Playlist Project" data-caption="DSA Playlist Project" />
             <div class="game-tile-label">DSA Playlist Project</div>
           </div>
 
           <div class="game-tile">
-            <img class="tile-img zoomable" data-src="./images/game_charades.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Charades game project" data-caption="Charades - Party Game Project" />
+            <img class="tile-img zoomable" data-src="./images/game_charades.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Charades game project" data-caption="Charades - Party Game Project" />
             <div class="game-tile-label">Charades</div>
           </div>
 
           <div class="game-tile">
             <span class="tile-ongoing-badge">Ongoing</span>
-            <img class="tile-img zoomable" data-src="./images/game_tilasmi.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Tilasmi - 3D Retro Fantasy Adventure Game" data-caption="Tilasmi - A 4:00 AM Retro Fantasy Adventure Game (In Development)" />
+            <img class="tile-img zoomable" data-src="./images/game_tilasmi.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Tilasmi - 3D Retro Fantasy Adventure Game" data-caption="Tilasmi - A 4:00 AM Retro Fantasy Adventure Game (In Development)" />
             <div class="game-tile-label">Tilasmi</div>
           </div>
 
@@ -3607,7 +3793,7 @@
           <span class="status-badge"><span class="dot"></span> Ongoing Project</span>
         </div>
         <div class="emb-gallery cols-1">
-          <img class="zoomable" data-src="./images/emb_8_hive.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="HIVE Autonomous Campus Surveillance and Assistance Rover" data-caption="HIVE - Armored Four-Wheel Autonomous Campus Surveillance &amp; Assistance Rover (Ongoing)" />
+          <img class="zoomable" data-src="./images/emb_8_hive.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="HIVE Autonomous Campus Surveillance and Assistance Rover" data-caption="HIVE - Armored Four-Wheel Autonomous Campus Surveillance &amp; Assistance Rover (Ongoing)" />
         </div>
         <ul class="emb-bullets-list">
           <li><strong>Hybrid Hardware Architecture:</strong> Engineered an armored four-wheel autonomous rover on a TETRIX aluminum structural chassis powered by a Raspberry Pi 5 (8GB), ESP32-S3, and XIAO ESP32-S3 Sense.</li>
@@ -3625,7 +3811,7 @@
           </a>
         </div>
         <div class="emb-gallery cols-1 contain">
-          <img class="zoomable" data-src="./images/emb_7_riscv.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Vivado RTL schematic of 5-stage pipelined RISC-V processor" data-caption="Vivado RTL schematic of the 5-Stage Pipelined RISC-V Processor" />
+          <img class="zoomable" data-src="./images/emb_7_riscv.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Vivado RTL schematic of 5-stage pipelined RISC-V processor" data-caption="Vivado RTL schematic of the 5-Stage Pipelined RISC-V Processor" />
         </div>
         <p class="emb-desc">
           The Design, Simulation &amp; Testing of a 5-Stage Pipelined RISC-V Processor project involves building a functional custom processor using Verilog HDL. It implements a complete 5-stage pipeline - Instruction Fetch, Decode, Execute, Memory Access, and Write Back - capable of executing arithmetic, logical, load/store, and branch instructions. To maintain execution accuracy and optimize throughput, the design successfully integrates robust hazard management, utilizing a Forwarding Unit to resolve data dependencies and a Hazard Detection Unit to enforce pipeline stalls during load-use conflicts.
@@ -3641,7 +3827,7 @@
           </a>
         </div>
         <div class="emb-gallery cols-1">
-          <img class="zoomable" data-src="./images/emb_2_fpga.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Nexys4 FPGA board running 2D Systolic Array Accelerator" data-caption="2D Systolic Array Accelerator synthesized and validated on a Nexys4 FPGA board" />
+          <img class="zoomable" data-src="./images/emb_2_fpga.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Nexys4 FPGA board running 2D Systolic Array Accelerator" data-caption="2D Systolic Array Accelerator synthesized and validated on a Nexys4 FPGA board" />
         </div>
         <p class="emb-desc">
           The 2D Systolic Array Accelerator project implements a highly configurable hardware system optimized for matrix-matrix multiplication and 2D convolution operations. It features runtime adjustable array dimensions ranging from 3&times;3 to 5&times;5 and supports both weight stationary and output stationary dataflow architectures. The design handles signed 16-bit arithmetic to accommodate neural network workloads and achieves a high throughput of 25 MACs per cycle at 250 MHz. The system is integrated with multiple I/O paths, including ROM/RAM file handling, a full duplex UART serial interface, and a RISC-V PicoRV32 CPU via a memory mapped interface. Finally, the complete hardware architecture was successfully synthesized and validated on a Nexys4 FPGA board.
@@ -3653,7 +3839,7 @@
           <h3 class="emb-project-title">4. Capacitive Wireless Power Transfer (CWPT) Optimization (CEP)</h3>
         </div>
         <div class="emb-gallery cols-1">
-          <img class="zoomable" data-src="./images/emb_9_cwpt.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Capacitive Wireless Power Transfer experimental bench and simulation" data-caption="Capacitive Wireless Power Transfer (CWPT) Coupler Bench &amp; Conformal Mapping Analysis" />
+          <img class="zoomable" data-src="./images/emb_9_cwpt.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Capacitive Wireless Power Transfer experimental bench and simulation" data-caption="Capacitive Wireless Power Transfer (CWPT) Coupler Bench &amp; Conformal Mapping Analysis" />
         </div>
         <ul class="emb-bullets-list">
           <li><strong>Electromagnetic Modeling:</strong> Applied Schwarz-Christoffel conformal mapping and complex variable transforms to optimize mutual capacitance in CWPT coupler geometries.</li>
@@ -3670,9 +3856,9 @@
           </a>
         </div>
         <div class="emb-gallery cols-3">
-          <img class="zoomable" data-src="./images/emb_1_oled.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="SSD1306 OLED readout" data-caption="SSD1306 OLED live sensor readout" />
-          <img class="zoomable" data-src="./images/emb_1_sensors.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="MQ135 and DHT11 sensors" data-caption="MQ135 air quality and DHT11 temperature/humidity sensors" />
-          <img class="zoomable" data-src="./images/emb_1_board.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="STM32F407VG board and HC-SR04" data-caption="STM32F407VG microcontroller with HC-SR04 proximity sensor" />
+          <img class="zoomable" data-src="./images/emb_1_oled.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="SSD1306 OLED readout" data-caption="SSD1306 OLED live sensor readout" />
+          <img class="zoomable" data-src="./images/emb_1_sensors.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="MQ135 and DHT11 sensors" data-caption="MQ135 air quality and DHT11 temperature/humidity sensors" />
+          <img class="zoomable" data-src="./images/emb_1_board.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="STM32F407VG board and HC-SR04" data-caption="STM32F407VG microcontroller with HC-SR04 proximity sensor" />
         </div>
         <p class="emb-desc">
           This project is an Environmental Monitoring and Warning System developed using the STM32F407VG microcontroller. It uses a combination of sensors specifically the DHT11, MQ135, and HC-SR04 to continuously track real-time temperature, humidity, air quality, and object proximity. The processed sensor data is displayed continuously on an SSD1306 OLED screen for easy user monitoring. If any of these monitored environmental conditions exceed predetermined safe thresholds, the system automatically triggers visual LED and audio buzzer warnings. Ultimately, its dual monitoring and alert functionalities make it highly applicable for industrial environments, laboratory safety, or indoor air quality management.
@@ -3688,7 +3874,7 @@
           </a>
         </div>
         <div class="emb-gallery cols-1">
-          <img class="zoomable" data-src="./images/emb_6_robot.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Arduino dual-mode line following and obstacle avoiding robot car" data-caption="Dual-mode Arduino Line Following and Obstacle Avoiding Robot" />
+          <img class="zoomable" data-src="./images/emb_6_robot.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Arduino dual-mode line following and obstacle avoiding robot car" data-caption="Dual-mode Arduino Line Following and Obstacle Avoiding Robot" />
         </div>
         <p class="emb-desc">
           For the Arduino Line Following and Obstacle Avoiding Robot project, I built and programmed a dual mode robot car capable of seamlessly switching between line following and obstacle avoidance functions using a push-button control system. My responsibilities spanned the physical assembly, electrical wiring, and logical programming within the Arduino IDE, alongside leading comprehensive performance testing and project documentation. Furthermore, I expanded my practical hardware engineering experience by successfully building and programming robotics systems utilizing Tetrix and LEGO platforms.
@@ -3704,9 +3890,9 @@
           </a>
         </div>
         <div class="emb-gallery cols-3">
-          <img class="zoomable" data-src="./images/emb_5_multisim.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Op Amp Tester Multisim schematic" data-caption="LM741 Op Amp Tester Multisim circuit simulation" />
-          <img class="zoomable" data-src="./images/emb_5_leds.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PCB 3D LED diagnostic layout" data-caption="Green/Red LED diagnostic indicator board layout" />
-          <img class="zoomable" data-src="./images/emb_5_proto.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Physical Op Amp Tester breadboard prototype" data-caption="Physical hardware prototype of the LM741 Op Amp Tester" />
+          <img class="zoomable" data-src="./images/emb_5_multisim.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Op Amp Tester Multisim schematic" data-caption="LM741 Op Amp Tester Multisim circuit simulation" />
+          <img class="zoomable" data-src="./images/emb_5_leds.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PCB 3D LED diagnostic layout" data-caption="Green/Red LED diagnostic indicator board layout" />
+          <img class="zoomable" data-src="./images/emb_5_proto.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Physical Op Amp Tester breadboard prototype" data-caption="Physical hardware prototype of the LM741 Op Amp Tester" />
         </div>
         <p class="emb-desc">
           The Op Amp Tester project involves designing a diagnostic circuit to quickly assess the operational health of LM741 operational amplifiers without relying on complex measurement equipment. The system operates on a +12V DC supply and uses a network of NAND gates and resistors to process and amplify input signals. It provides immediate visual feedback to the user, illuminating a green LED for functional components and a red LED when output deviations or faults are detected. The final design was comprehensively validated through Multisim software simulations and successfully deployed as a physical hardware prototype.
@@ -3722,7 +3908,7 @@
           </a>
         </div>
         <div class="emb-gallery cols-1 contain">
-          <img class="zoomable" data-src="./images/emb_4_traffic.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="JK Flip-Flop Traffic Light Controller schematic" data-caption="Digital Traffic Light Controller schematic using JK Flip-Flops" />
+          <img class="zoomable" data-src="./images/emb_4_traffic.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="JK Flip-Flop Traffic Light Controller schematic" data-caption="Digital Traffic Light Controller schematic using JK Flip-Flops" />
         </div>
         <p class="emb-desc">
           The Traffic Light Control System Using JK Flip-Flops project involves designing a digital controller for an intersection that dynamically manages traffic based on vehicle detection and precise timing. The system eliminates the need for analog components like 555 timers by utilizing counters built with JK flip-flops to enforce strict 25-second green and 4-second yellow light durations. Additionally, logic gates process these counter outputs to execute seamless signal transitions, while flip-flops securely store the active state of the traffic lights. Ultimately, this design optimizes traffic flow by prioritizing the main street's green light until a vehicle triggers the side street's sensor.
@@ -3738,9 +3924,9 @@
           </a>
         </div>
         <div class="emb-gallery cols-3">
-          <img class="zoomable" data-src="./images/emb_3_sim.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Power supply simulation schematic" data-caption="Transformerless 220VAC to 12VDC Power Supply simulation" />
-          <img class="zoomable" data-src="./images/emb_3_breadboard.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Breadboard prototype" data-caption="Breadboard circuit validation" />
-          <img class="zoomable" data-src="./images/emb_3_pcb.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Soldered veroboard prototype" data-caption="Physical soldered board prototype" />
+          <img class="zoomable" data-src="./images/emb_3_sim.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Power supply simulation schematic" data-caption="Transformerless 220VAC to 12VDC Power Supply simulation" />
+          <img class="zoomable" data-src="./images/emb_3_breadboard.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Breadboard prototype" data-caption="Breadboard circuit validation" />
+          <img class="zoomable" data-src="./images/emb_3_pcb.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Soldered veroboard prototype" data-caption="Physical soldered board prototype" />
         </div>
         <p class="emb-desc">
           The Transformerless 220VAC to 12VDC Power Supply project creates a safe, efficient circuit to convert 220Vrms AC mains to a stable 12V DC without a transformer. It utilizes a 1N4007 diode bridge rectifier to convert AC to pulsating DC, followed by capacitors that smooth the output and reduce electrical noise. Finally, a 1N4742A Zener diode precisely regulates the voltage to 12V, a design successfully validated through software simulations and physical board testing.
@@ -3788,7 +3974,7 @@
         </div>
 
         <div class="cloud-diagram-wrap">
-          <img class="zoomable" data-src="./images/cloud_project_a.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="AWS Multi-AZ VPC, ALB, EC2 Auto Scaling, RDS MySQL and Secrets Manager architecture diagram" data-caption="Project A - AWS Multi-AZ VPC Architecture (us-east-1a &amp; us-east-1b, ALB, EC2 ASG, RDS MySQL, Secrets Manager)" />
+          <img class="zoomable" data-src="./images/cloud_project_a.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="AWS Multi-AZ VPC, ALB, EC2 Auto Scaling, RDS MySQL and Secrets Manager architecture diagram" data-caption="Project A - AWS Multi-AZ VPC Architecture (us-east-1a &amp; us-east-1b, ALB, EC2 ASG, RDS MySQL, Secrets Manager)" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3817,7 +4003,7 @@
         </div>
 
         <div class="cloud-diagram-wrap">
-          <img class="zoomable" data-src="./images/cloud_project_b.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="AWS CloudWatch real-time streaming and ETL data quality dashboard" data-caption="Project B - Centralized Amazon CloudWatch Dashboard for Live Event Streams, Reconciliation &amp; Data Quality" />
+          <img class="zoomable" data-src="./images/cloud_project_b.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="AWS CloudWatch real-time streaming and ETL data quality dashboard" data-caption="Project B - Centralized Amazon CloudWatch Dashboard for Live Event Streams, Reconciliation &amp; Data Quality" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3849,13 +4035,13 @@
         </div>
 
         <div class="peetsuh-screens">
-          <img class="zoomable" data-src="./images/app_peetsuh_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh storefront hero" data-caption="Peetsuh - Storefront Landing Page" />
-          <img class="zoomable" data-src="./images/app_peetsuh_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh pizza menu grid" data-caption="Peetsuh - Interactive Pizza Menu" />
-          <img class="zoomable" data-src="./images/app_peetsuh_5.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh live order tracker" data-caption="Peetsuh - Real-Time Order Tracking" />
+          <img class="zoomable" data-src="./images/app_peetsuh_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh storefront hero" data-caption="Peetsuh - Storefront Landing Page" />
+          <img class="zoomable" data-src="./images/app_peetsuh_3.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh pizza menu grid" data-caption="Peetsuh - Interactive Pizza Menu" />
+          <img class="zoomable" data-src="./images/app_peetsuh_5.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh live order tracker" data-caption="Peetsuh - Real-Time Order Tracking" />
         </div>
         <div class="peetsuh-screens-bottom">
-          <img class="zoomable" data-src="./images/app_peetsuh_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh custom NLP chatbot ordering" data-caption="Peetsuh - Conversational Local NLP Ordering Chatbot" />
-          <img class="zoomable" data-src="./images/app_peetsuh_4.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh admin orders dashboard" data-caption="Peetsuh - Admin Orders &amp; Bookings Dashboard" />
+          <img class="zoomable" data-src="./images/app_peetsuh_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh custom NLP chatbot ordering" data-caption="Peetsuh - Conversational Local NLP Ordering Chatbot" />
+          <img class="zoomable" data-src="./images/app_peetsuh_4.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Peetsuh admin orders dashboard" data-caption="Peetsuh - Admin Orders &amp; Bookings Dashboard" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3897,11 +4083,11 @@
         </div>
 
         <div class="nomnom-screens">
-          <img class="zoomable" data-src="./images/app_nomnom_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom splash screen" data-caption="NomNom - Splash Screen" />
-          <img class="zoomable" data-src="./images/app_nomnom_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom AI Search screen" data-caption="NomNom - AI Search &amp; Dish Discovery" />
-          <img class="zoomable" data-src="./images/app_nomnom_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom vertical dish video feed" data-caption="NomNom - Immersive Vertical Dish Feed" />
-          <img class="zoomable" data-src="./images/app_nomnom_4.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom Checkout screen" data-caption="NomNom - Localized Checkout &amp; PKR Payment Flow" />
-          <img class="zoomable" data-src="./images/app_nomnom_5.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom restaurant owner dashboard" data-caption="NomNom - Restaurant Owner Analytics &amp; Live Orders Dashboard" />
+          <img class="zoomable" data-src="./images/app_nomnom_1.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom splash screen" data-caption="NomNom - Splash Screen" />
+          <img class="zoomable" data-src="./images/app_nomnom_2.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom AI Search screen" data-caption="NomNom - AI Search &amp; Dish Discovery" />
+          <img class="zoomable" data-src="./images/app_nomnom_3.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom vertical dish video feed" data-caption="NomNom - Immersive Vertical Dish Feed" />
+          <img class="zoomable" data-src="./images/app_nomnom_4.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom Checkout screen" data-caption="NomNom - Localized Checkout &amp; PKR Payment Flow" />
+          <img class="zoomable" data-src="./images/app_nomnom_5.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NomNom restaurant owner dashboard" data-caption="NomNom - Restaurant Owner Analytics &amp; Live Orders Dashboard" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3934,8 +4120,8 @@
         </div>
 
         <div class="app-two-col">
-          <img class="zoomable" data-src="./images/app_dayzii_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Dayzii online beauty store homepage" data-caption="Dayzii (dayzii.me) - Live Beauty &amp; Cosmetics Storefront" />
-          <img class="zoomable" data-src="./images/app_dayzii_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Dayzii product detail page" data-caption="Dayzii - Product Discovery &amp; Detail Experience" />
+          <img class="zoomable" data-src="./images/app_dayzii_1.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Dayzii online beauty store homepage" data-caption="Dayzii (dayzii.me) - Live Beauty &amp; Cosmetics Storefront" />
+          <img class="zoomable" data-src="./images/app_dayzii_2.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Dayzii product detail page" data-caption="Dayzii - Product Discovery &amp; Detail Experience" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3966,8 +4152,8 @@
         </div>
 
         <div class="app-two-col">
-          <img class="zoomable" data-src="./images/app_dtmf_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="DTMF Decoder with Nokia 3310 keypad and 81-Tap FIR Spectrum Analyzer" data-caption="DTMF Decoder - Interactive Nokia 3310 Keypad &amp; 81-Tap FIR Goertzel Spectrum Analyzer" />
-          <img class="zoomable" data-src="./images/app_dtmf_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Speech Enhancement Two-Pass MMSE-LSA waveform dashboard" data-caption="Speech Enhancement - Two-Pass Ephraim-Malah MMSE-LSA Denoising Dashboard (+8.22 dB SNR Gain)" />
+          <img class="zoomable" data-src="./images/app_dtmf_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="DTMF Decoder with Nokia 3310 keypad and 81-Tap FIR Spectrum Analyzer" data-caption="DTMF Decoder - Interactive Nokia 3310 Keypad &amp; 81-Tap FIR Goertzel Spectrum Analyzer" />
+          <img class="zoomable" data-src="./images/app_dtmf_2.jpg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Speech Enhancement Two-Pass MMSE-LSA waveform dashboard" data-caption="Speech Enhancement - Two-Pass Ephraim-Malah MMSE-LSA Denoising Dashboard (+8.22 dB SNR Gain)" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -3991,8 +4177,8 @@
         </div>
 
         <div class="wasilah-screens">
-          <img class="zoomable" data-src="./images/app_wasilah_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Wasilah authentication portal" data-caption="Wasilah - Welfare Trust Portal Login" />
-          <img class="zoomable" data-src="./images/app_wasilah_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Wasilah user distribution analytics dashboard" data-caption="Wasilah - User Distribution &amp; Audit Logs Dashboard" />
+          <img class="zoomable" data-src="./images/app_wasilah_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Wasilah authentication portal" data-caption="Wasilah - Welfare Trust Portal Login" />
+          <img class="zoomable" data-src="./images/app_wasilah_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Wasilah user distribution analytics dashboard" data-caption="Wasilah - User Distribution &amp; Audit Logs Dashboard" />
         </div>
 
         <div class="app-bullets-wrap">
@@ -4130,7 +4316,7 @@
         </div>
 
         <div class="cv-uniable-shot">
-          <img class="zoomable" data-src="./images/cv_uniable.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="UniAble AI Sign Language Translator desktop application" data-caption="UniAble AI - Real-time offline Sign Language to Speech Translator with live 3D skeletal tracking" />
+          <img class="zoomable" data-src="./images/cv_uniable.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="UniAble AI Sign Language Translator desktop application" data-caption="UniAble AI - Real-time offline Sign Language to Speech Translator with live 3D skeletal tracking" />
         </div>
 
         <ul class="mono-bullets cv-theme">
@@ -4155,10 +4341,10 @@
 
         <div class="procircuit-grid">
           <div class="procircuit-left">
-            <img class="zoomable" data-src="./images/cv_procircuit_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit acceleration gameplay" data-caption="ProCircuit - Hand gesture acceleration control via webcam" />
-            <img class="zoomable" data-src="./images/cv_procircuit_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit braking gameplay" data-caption="ProCircuit - Real-time braking and obstacle avoidance" />
+            <img class="zoomable" data-src="./images/cv_procircuit_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit acceleration gameplay" data-caption="ProCircuit - Hand gesture acceleration control via webcam" />
+            <img class="zoomable" data-src="./images/cv_procircuit_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit braking gameplay" data-caption="ProCircuit - Real-time braking and obstacle avoidance" />
           </div>
-          <img class="zoomable" data-src="./images/cv_procircuit_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit boost speed 180 MPH" data-caption="ProCircuit - High-speed boost pads with live MediaPipe landmark overlay" />
+          <img class="zoomable" data-src="./images/cv_procircuit_3.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="ProCircuit boost speed 180 MPH" data-caption="ProCircuit - High-speed boost pads with live MediaPipe landmark overlay" />
         </div>
 
         <ul class="mono-bullets cv-theme">
@@ -4199,10 +4385,10 @@
         </div>
 
         <div class="cortex-grid">
-          <img class="zoomable" data-src="./images/nlp_cortex_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger hero screen" data-caption="Cortex Ledger - Documents hold answers worth trusting" />
-          <img class="zoomable" data-src="./images/nlp_cortex_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger routing and cost analytics" data-caption="Cortex Ledger - Model Routing, Latency &amp; Cost Telemetry" />
-          <img class="zoomable" data-src="./images/nlp_cortex_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger local document ingestion" data-caption="Cortex Ledger - Local PDF, TXT &amp; Markdown Ingestion" />
-          <img class="zoomable" data-src="./images/nlp_cortex_4.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger Golden Dataset evaluation runner" data-caption="Cortex Ledger - Automated Evaluation Runner &amp; Pass-Rate Trend" />
+          <img class="zoomable" data-src="./images/nlp_cortex_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger hero screen" data-caption="Cortex Ledger - Documents hold answers worth trusting" />
+          <img class="zoomable" data-src="./images/nlp_cortex_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger routing and cost analytics" data-caption="Cortex Ledger - Model Routing, Latency &amp; Cost Telemetry" />
+          <img class="zoomable" data-src="./images/nlp_cortex_3.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger local document ingestion" data-caption="Cortex Ledger - Local PDF, TXT &amp; Markdown Ingestion" />
+          <img class="zoomable" data-src="./images/nlp_cortex_4.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Cortex Ledger Golden Dataset evaluation runner" data-caption="Cortex Ledger - Automated Evaluation Runner &amp; Pass-Rate Trend" />
         </div>
 
         <ul class="mono-bullets nlp-theme">
@@ -4232,13 +4418,13 @@
         </div>
 
         <div class="parse-grid-top">
-          <img class="zoomable" data-src="./images/nlp_parse_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse AI CV Screening landing" data-caption="Parse - AI CV Screening Landing View" />
-          <img class="zoomable" data-src="./images/nlp_parse_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse job criteria configuration" data-caption="Parse - Role, Mandatory &amp; Extra Skills Configuration" />
+          <img class="zoomable" data-src="./images/nlp_parse_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse AI CV Screening landing" data-caption="Parse - AI CV Screening Landing View" />
+          <img class="zoomable" data-src="./images/nlp_parse_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse job criteria configuration" data-caption="Parse - Role, Mandatory &amp; Extra Skills Configuration" />
         </div>
         <div class="parse-grid-bottom">
-          <img class="zoomable" data-src="./images/nlp_parse_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse drag and drop batch resume upload" data-caption="Parse - Drag-and-Drop Batch Resume Ingestion" />
-          <img class="zoomable" data-src="./images/nlp_parse_4.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse ranked candidate shortlist dashboard" data-caption="Parse - Ranked Candidate Shortlist Dashboard" />
-          <img class="zoomable" data-src="./images/nlp_parse_5.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse PDF/CSV export table" data-caption="Parse - Exported Ranked Shortlist Report" />
+          <img class="zoomable" data-src="./images/nlp_parse_3.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse drag and drop batch resume upload" data-caption="Parse - Drag-and-Drop Batch Resume Ingestion" />
+          <img class="zoomable" data-src="./images/nlp_parse_4.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse ranked candidate shortlist dashboard" data-caption="Parse - Ranked Candidate Shortlist Dashboard" />
+          <img class="zoomable" data-src="./images/nlp_parse_5.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Parse PDF/CSV export table" data-caption="Parse - Exported Ranked Shortlist Report" />
         </div>
 
         <ul class="mono-bullets nlp-theme">
@@ -4264,10 +4450,10 @@
 
         <div class="pdfmind-grid">
           <div class="pdfmind-left">
-            <img class="zoomable" data-src="./images/nlp_pdfmind_1.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI homepage" data-caption="PDFMind AI - Conversational PDF Interface" />
-            <img class="zoomable" data-src="./images/nlp_pdfmind_2.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI built-in PDF tools" data-caption="PDFMind AI - Compress, Merge, and Split PDF Toolkit" />
+            <img class="zoomable" data-src="./images/nlp_pdfmind_1.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI homepage" data-caption="PDFMind AI - Conversational PDF Interface" />
+            <img class="zoomable" data-src="./images/nlp_pdfmind_2.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI built-in PDF tools" data-caption="PDFMind AI - Compress, Merge, and Split PDF Toolkit" />
           </div>
-          <img class="zoomable" data-src="./images/nlp_pdfmind_3.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI mobile document chat" data-caption="PDFMind AI - Mobile Document Chat &amp; Extraction" />
+          <img class="zoomable" data-src="./images/nlp_pdfmind_3.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="PDFMind AI mobile document chat" data-caption="PDFMind AI - Mobile Document Chat &amp; Extraction" />
         </div>
 
         <ul class="mono-bullets nlp-theme">
@@ -4290,7 +4476,7 @@
       </div>
 
       <div class="vid-fiverr-card">
-        <img class="zoomable" data-src="./images/vid_fiverr.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Fiverr profile @munebjvd with 5.0 rating" data-caption="Fiverr Profile - Muneb (@munebjvd), 5.0-Star Rated Video Editor &amp; Filmmaker" />
+        <img class="zoomable" data-src="./images/vid_fiverr.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Fiverr profile @munebjvd with 5.0 rating" data-caption="Fiverr Profile - Muneb (@munebjvd), 5.0-Star Rated Video Editor &amp; Filmmaker" />
       </div>
 
       <div class="vid-stars" aria-label="5.0 out of 5 stars rating">
@@ -4312,12 +4498,12 @@
       </div>
 
       <div class="vid-proof-grid">
-        <img class="zoomable" data-src="./images/vid_client.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Client delivery and invoice confirmation" data-caption="Client Project Delivery &amp; Service Invoice" />
-        <img class="zoomable" data-src="./images/vid_ieee.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="IEEE Certificate of Media Coverage" data-caption="IEEE Certificate of Media Coverage - Presented to M Muneeb Javed" />
+        <img class="zoomable" data-src="./images/vid_client.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Client delivery and invoice confirmation" data-caption="Client Project Delivery &amp; Service Invoice" />
+        <img class="zoomable" data-src="./images/vid_ieee.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="IEEE Certificate of Media Coverage" data-caption="IEEE Certificate of Media Coverage - Presented to M Muneeb Javed" />
       </div>
 
       <div class="vid-nasa-card">
-        <img class="zoomable" data-src="./images/vid_nasa.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NASA International Space Apps Challenge 2024 Galactic Problem Solver Certificate" data-caption="2024 NASA International Space Apps Challenge - Galactic Problem Solver Certificate" />
+        <img class="zoomable" data-src="./images/vid_nasa.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="NASA International Space Apps Challenge 2024 Galactic Problem Solver Certificate" data-caption="2024 NASA International Space Apps Challenge - Galactic Problem Solver Certificate" />
       </div>
 
       <ul class="vid-highlights">
@@ -4380,10 +4566,10 @@
         <div class="cert-row">
           <div class="cert-num">1.</div>
           <article class="cert-card">
-            <img class="zoomable" data-src="./images/cert_deloitte_top.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Deloitte Data Analytics Job Simulation Certificate" data-caption="Deloitte - Data Analytics Job Simulation Certificate of Completion (Forage)" />
+            <img class="zoomable" data-src="./images/cert_deloitte_top.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Deloitte Data Analytics Job Simulation Certificate" data-caption="Deloitte - Data Analytics Job Simulation Certificate of Completion (Forage)" />
             <div class="deloitte-bottom">
-              <img class="zoomable" data-src="./images/cert_deloitte_skills.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Skills learned in Deloitte simulation" data-caption="Skills Learned - Data Analysis, Forensic Technology, Data Modeling, Visualization &amp; Web Security" />
-              <img data-src="./images/cert_deloitte_badge.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Completion badge" />
+              <img class="zoomable" data-src="./images/cert_deloitte_skills.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Skills learned in Deloitte simulation" data-caption="Skills Learned - Data Analysis, Forensic Technology, Data Modeling, Visualization &amp; Web Security" />
+              <img data-src="./images/cert_deloitte_badge.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Completion badge" />
             </div>
             <div class="cert-meta-bar">
               <span class="cert-caption">Deloitte - Data Analytics Job Simulation (Forage)</span>
@@ -4398,7 +4584,7 @@
         <div class="cert-row">
           <div class="cert-num">2.</div>
           <article class="cert-card">
-            <img class="zoomable" data-src="./images/cert_earth.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="The Earth Needs Love Certificate of Participation" data-caption="The Earth Needs Love - Certificate of Participation (Earth Day 2022)" />
+            <img class="zoomable" data-src="./images/cert_earth.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="The Earth Needs Love Certificate of Participation" data-caption="The Earth Needs Love - Certificate of Participation (Earth Day 2022)" />
             <div class="cert-meta-bar">
               <span class="cert-caption">The Earth Needs Love - Certificate of Participation (Earth Day 2022)</span>
             </div>
@@ -4409,7 +4595,7 @@
         <div class="cert-row">
           <div class="cert-num">3.</div>
           <article class="cert-card">
-            <img class="zoomable" data-src="./images/cert_nasa_best.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Best Solution Proposed Certificate - NASA Space Apps Lahore" data-caption="Airman's Ground - Best Solution Proposed (Team Stoics from ITU, NASA Space Apps Lahore, Oct 2024)" />
+            <img class="zoomable" data-src="./images/cert_nasa_best.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Best Solution Proposed Certificate - NASA Space Apps Lahore" data-caption="Airman's Ground - Best Solution Proposed (Team Stoics from ITU, NASA Space Apps Lahore, Oct 2024)" />
             <div class="cert-meta-bar">
               <span class="cert-caption">NASA Space Apps Challenge Lahore - Best Solution Proposed (Team Stoics, ITU)</span>
             </div>
@@ -4420,7 +4606,7 @@
         <div class="cert-row">
           <div class="cert-num">4.</div>
           <article class="cert-card">
-            <img class="zoomable" data-src="./images/cert_msu.webp" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Michigan State University Pixel Art for Video Games Certificate" data-caption="Michigan State University (Coursera) - Completion Certificate for Pixel Art for Video Games" />
+            <img class="zoomable" data-src="./images/cert_msu.png" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" loading="lazy" decoding="async" alt="Michigan State University Pixel Art for Video Games Certificate" data-caption="Michigan State University (Coursera) - Completion Certificate for Pixel Art for Video Games" />
             <div class="cert-meta-bar">
               <span class="cert-caption">Michigan State University (Coursera) - Pixel Art for Video Games</span>
             </div>
@@ -4549,7 +4735,6 @@
           el.classList.toggle('active', key === route);
         });
 
-        // Hydrate images ONLY for the active tab on demand (instant first load!)
         const activeViewEl = views[route];
         if (activeViewEl) {
           activeViewEl.querySelectorAll('img[data-src]').forEach((img) => {
