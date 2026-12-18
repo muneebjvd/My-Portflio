@@ -1,0 +1,4833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muneeb - Home</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --home-bg: #0E0A0D;
+      --home-surface: #161015;
+      --home-rose: #D94680;
+      --home-rose-border: rgba(217, 70, 128, 0.52);
+      --home-rose-hover: rgba(217, 70, 128, 0.14);
+
+      --game-bg: #181A22;
+      --game-card: #252834;
+      --game-border: rgba(255, 255, 255, 0.08);
+
+      --emb-bg: #070709;
+      --emb-surface: #111216;
+      --emb-border: rgba(255, 255, 255, 0.11);
+
+      --app-bg-top: #060E2A;
+      --app-bg-mid: #16447A;
+      --app-bg-light: #4A95CE;
+      --app-gold: #FFD23F;
+
+      --aiml-bg: #2C0711;
+      --aiml-gold: #F2C94C;
+      --aiml-amber: #E89B49;
+      --aiml-cv: #0B8E7A;
+      --aiml-nlp: #B538A3;
+
+      --cv-bg: #103736;
+      --cv-card: #154342;
+      --cv-accent: #D9DF6C;
+
+      --nlp-bg: #450C4B;
+      --nlp-card: #52135A;
+      --nlp-accent: #F0A6D8;
+
+      --vid-bg: #06941B;
+      --vid-bg-dark: #057B16;
+
+      --cert-bg: #070D21;
+      --cert-card: #0E1734;
+
+      --nav-height: 62px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--home-bg);
+      color: #F4F4F6;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    main, section, article, div, nav, header, footer {
+      min-width: 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ============ TOP NAVIGATION ============ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: #0D0A0D;
+      border-bottom: 1px solid #241B23;
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .nav-diamond {
+      width: 11px;
+      height: 11px;
+      background: linear-gradient(135deg, #F4F4F6 0%, #7C7882 100%);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 246, 0.72);
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: #FFFFFF;
+      background: #1C151B;
+    }
+
+    .nav-btn.active {
+      color: #FFFFFF;
+      background: #331323;
+      box-shadow: inset 0 0 0 1px #D94680;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid #2D222B;
+      background: #171116;
+      color: #FFFFFF;
+      transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .nav-toggle:hover {
+      background: #2C1220;
+      border-color: #D94680;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(6, 4, 8, 0.78);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(310px, 84vw);
+      background: #110C10;
+      border-left: 1px solid #3A1D2D;
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+      padding: 18px 18px 22px;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      transform: translateX(102%);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .drawer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #2D222B;
+      background: #1A1319;
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .drawer-close:hover {
+      background: #2E1321;
+      border-color: #D94680;
+    }
+
+    .drawer-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 246, 0.45);
+      padding: 10px 10px 4px;
+    }
+
+    .mobile-drawer .nav-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px 11px 16px;
+      border-radius: 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: rgba(244, 244, 246, 0.72);
+      border: none;
+      border-bottom: 1px solid #1C141B;
+      background: transparent;
+      transition: color 180ms ease, padding-left 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer .nav-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 2px;
+      background: #D94680;
+      transform: scaleY(0);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer .nav-btn .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: rgba(217, 70, 128, 0.7);
+      margin-right: 12px;
+    }
+
+    .mobile-drawer .nav-btn:hover {
+      background: transparent;
+      color: #FFFFFF;
+      padding-left: 22px;
+    }
+
+    .mobile-drawer .nav-btn.active {
+      background: transparent;
+      border-color: #1C141B;
+      color: #FFFFFF;
+      font-weight: 600;
+      padding-left: 20px;
+      box-shadow: none;
+    }
+
+    .mobile-drawer .nav-btn.active::before {
+      transform: scaleY(1);
+    }
+
+    .mobile-drawer .nav-btn.sub-item {
+      padding-left: 24px;
+      font-size: 0.76rem;
+      color: rgba(244, 244, 246, 0.68);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drawer-social {
+      flex: 1;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid #2A2029;
+      background: #191218;
+      color: rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .drawer-social:hover {
+      background: #2E1221;
+      border-color: #D94680;
+      color: #FFFFFF;
+    }
+
+    /* ============ VIEW CONTAINERS ============ */
+    .view-section {
+      display: none;
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+      min-height: calc(100vh - var(--nav-height));
+      animation: viewFadeIn 260ms ease-out;
+    }
+
+    /* Unified subtle breathing ambient glow on every tab (zero seams!) */
+    .view-section::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: var(--tab-glow, radial-gradient(ellipse 65% 55% at 85% 25%, rgba(217, 70, 128, 0.22) 0%, transparent 72%));
+      animation: breatheGlow 8s ease-in-out infinite;
+      will-change: opacity, transform;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .container-narrow {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Shared clickable image zoom cue + custom zoom cursor on fine pointers */
+    .zoomable {
+      cursor: zoom-in;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease, filter 260ms ease;
+    }
+
+    .zoomable:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      img.zoomable {
+        cursor: none;
+      }
+    }
+
+    .zoom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #120D12;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 3px #D94680;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.5);
+      transition: opacity 160ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .zoom-cursor.visible {
+      opacity: 1;
+    }
+
+    .zoom-cursor svg {
+      width: 24px;
+      height: 24px;
+      color: #FFFFFF;
+      animation: zoomArrowsBreath 1.4s ease-in-out infinite;
+    }
+
+    @keyframes zoomArrowsBreath {
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.12); }
+    }
+
+    /* Shared GitHub / Action buttons */
+    .icon-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #111114;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .icon-action-btn:hover {
+      transform: translateY(-2px);
+      background: #F3F4F6;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+    }
+
+    .icon-action-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #111114;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .icon-circle-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: #F4F4F6;
+    }
+
+    .icon-circle-btn svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 22px 0 8px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .back-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ============ PAGE 1: HOME ============ */
+    #view-home {
+      background-color: var(--home-bg);
+      --tab-glow:
+        radial-gradient(ellipse 58% 60% at 86% 42%, rgba(236, 48, 126, 0.62) 0%, rgba(164, 48, 168, 0.34) 36%, rgba(84, 30, 142, 0.14) 60%, transparent 80%),
+        radial-gradient(ellipse 48% 52% at 58% 66%, rgba(124, 54, 216, 0.34) 0%, transparent 72%);
+    }
+
+    #view-home::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(440px circle at var(--mx, 76%) var(--my, 42%), rgba(217, 70, 128, 0.12), rgba(124, 58, 210, 0.05) 45%, transparent 74%);
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 420ms ease;
+    }
+
+    .home-hero {
+      position: relative;
+      background-color: transparent;
+      padding: 62px 0 64px;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% {
+        opacity: 0.62;
+        transform: scale(0.985) translate3d(0, 0, 0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.035) translate3d(-10px, -6px, 0);
+      }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes diamondPulse {
+      0%, 100% { transform: rotate(45deg) scale(1); filter: brightness(1); }
+      50% { transform: rotate(45deg) scale(1.08); filter: brightness(1.18); }
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    @keyframes starGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+      50% { transform: scale(1.09); filter: drop-shadow(0 0 10px rgba(255, 208, 47, 0.55)); }
+    }
+
+    /* Smooth Scroll-Based Text & Content Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(290px, 0.78fr);
+      gap: 52px;
+      align-items: start;
+    }
+
+    .hero-diamond {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #84788E 55%, #4A4250 100%);
+      transform: rotate(45deg);
+      margin-bottom: 26px;
+      animation: diamondPulse 5.5s ease-in-out infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.35rem, 4.9vw, 3.85rem);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      line-height: 1.08;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      line-height: 1.75;
+      color: rgba(244, 244, 246, 0.82);
+      text-transform: uppercase;
+      max-width: 640px;
+      margin-bottom: 38px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      max-width: 560px;
+      margin-bottom: 46px;
+    }
+
+    .cat-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 4px;
+      border: 1px solid #7A2B4F;
+      background: #140E13;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background 240ms ease, border-color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+    }
+
+    .cat-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--home-rose);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-btn .chevron {
+      color: rgba(255, 255, 255, 0.75);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .cat-btn:hover {
+      background: #25101B;
+      border-color: #D94680;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .cat-btn:hover::before {
+      transform: scaleY(1);
+    }
+
+    .cat-btn:hover .chevron {
+      transform: translateX(4px);
+      color: #FFFFFF;
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .edu-icon {
+      width: 28px;
+      height: 28px;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .edu-school {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .edu-meta {
+      list-style: none;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 244, 246, 0.76);
+      line-height: 1.65;
+    }
+
+    .edu-meta li::before {
+      content: "• ";
+      color: var(--home-rose);
+    }
+
+    /* Browser-framed portrait card */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .browser-card {
+      width: 100%;
+      max-width: 345px;
+      background: linear-gradient(160deg, #E3528C 0%, #D43E79 100%);
+      border-radius: 14px;
+      padding: 0 10px 10px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+    }
+
+    .browser-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 58px rgba(0, 0, 0, 0.6);
+    }
+
+    .browser-bar {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .browser-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(14, 10, 13, 0.65);
+    }
+
+    .browser-url-line {
+      height: 4px;
+      width: 44%;
+      border-radius: 2px;
+      background: rgba(14, 10, 13, 0.35);
+    }
+
+    .browser-photo-wrap {
+      background: #0A0C0F;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 2px solid #141014;
+    }
+
+    .browser-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .browser-dob {
+      text-align: center;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+    }
+
+    .hero-socials {
+      width: 100%;
+      max-width: 345px;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-left: 6px;
+    }
+
+    .social-row {
+      display: flex;
+      width: 100%;
+      max-width: 100%;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .social-row > a {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .social-row:hover {
+      transform: translateX(4px);
+    }
+
+    .social-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #0D0A0D;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-badge.circle {
+      border-radius: 50%;
+    }
+
+    .social-badge svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .copy-email-btn {
+      margin-left: auto;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #4A3342;
+      color: #FFFFFF;
+      background: #1A1118;
+      transition: background var(--transition);
+    }
+
+    .copy-email-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Profile Summary Section - seamless continuation with zero hard line */
+    .profile-summary {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      padding: 46px 0 92px;
+      border-top: none;
+    }
+
+    .summary-header {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 112px;
+      margin-bottom: 28px;
+      padding-left: 16px;
+    }
+
+    .summary-blob {
+      position: absolute;
+      left: -18px;
+      top: 50%;
+      width: 175px;
+      height: auto;
+      opacity: 0.92;
+      pointer-events: none;
+      user-select: none;
+      animation: blobBreath 8s ease-in-out infinite;
+    }
+
+    @keyframes blobBreath {
+      0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); opacity: 0.86; }
+      50% { transform: translateY(-53%) scale(1.05) rotate(2deg); opacity: 1; }
+    }
+
+    .summary-title {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .summary-body {
+      max-width: 860px;
+      margin-left: clamp(0px, 6vw, 76px);
+      font-size: 1rem;
+      line-height: 1.78;
+      color: rgba(244, 244, 246, 0.9);
+    }
+
+    .summary-body p + p {
+      margin-top: 16px;
+    }
+
+    .summary-list {
+      margin: 18px 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-list li {
+      padding-left: 4px;
+    }
+
+    .summary-list strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* ============ PAGE 2: GAME DEV ============ */
+    #view-game-dev {
+      background: #161820;
+      --tab-glow:
+        radial-gradient(ellipse 55% 50% at 88% 18%, rgba(124, 58, 237, 0.20) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 45% at 14% 78%, rgba(229, 106, 32, 0.13) 0%, transparent 70%);
+      color: #ECEEF5;
+      padding-bottom: 88px;
+    }
+
+    .game-bento {
+      display: grid;
+      grid-template-columns: 0.95fr 1.65fr 0.95fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .bento-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bento-card {
+      background: #1F222D;
+      border: 1px solid #2D3140;
+      border-radius: 4px;
+      padding: 22px 22px;
+      flex: 1;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, background 240ms ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      background: #2A2E3C;
+      border-color: #4D536B;
+    }
+
+    .bento-title {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .bento-subtitle {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #C7CEE0;
+      margin-bottom: 10px;
+    }
+
+    .bento-text {
+      font-size: 0.77rem;
+      line-height: 1.7;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(236, 238, 245, 0.82);
+    }
+
+    .bento-list {
+      margin-top: 10px;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.74rem;
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(236, 238, 245, 0.82);
+    }
+
+    .bento-list strong {
+      color: #FFFFFF;
+    }
+
+    /* Game Projects Showcase Grid */
+    .game-showcase-section {
+      margin-top: 48px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .game-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #101218;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .game-tile:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .game-tile img.tile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .game-tile:hover img.tile-img {
+      transform: scale(1.06);
+    }
+
+    .game-tile-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(to top, rgba(10, 12, 18, 0.92), transparent);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .game-tile-title-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: #1C1A24;
+      border: 14px solid #3D2B4C;
+    }
+
+    .game-tile-title-card.orange {
+      background: #1B2432;
+      border: 14px solid #E56A20;
+    }
+
+    .game-tile-title-card span {
+      font-family: var(--font-sans);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .winner-badge-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 64px;
+      height: 64px;
+      z-index: 3;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    /* Error 4-0-4 Feature Spotlight */
+    .error404-spotlight {
+      margin-top: 32px;
+      padding-top: 36px;
+      border-top: 1px solid #272A38;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.35fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    .error404-spotlight.flagship-top {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: none;
+    }
+
+    .error404-media img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid #2A2E3D;
+    }
+
+    .error404-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .itch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #FA5C5C;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .itch-btn:hover {
+      background: #E84B4B;
+      transform: translateY(-2px);
+    }
+
+    .cert-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #EBC369;
+      color: #181612;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .cert-btn:hover {
+      background: #F4D282;
+      transform: translateY(-2px);
+    }
+
+    .spotlight-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .spotlight-intro {
+      font-size: 0.8rem;
+      line-height: 1.75;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(236, 238, 245, 0.86);
+      margin-bottom: 22px;
+    }
+
+    .spotlight-subhead {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 22px 0 10px;
+    }
+
+    /* ============ PAGE 3: EMBEDDED & HARDWARE ============ */
+    #view-embedded {
+      background: #07080B;
+      --tab-glow:
+        radial-gradient(ellipse 58% 48% at 82% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
+        radial-gradient(ellipse 46% 42% at 16% 78%, rgba(37, 99, 235, 0.11) 0%, transparent 70%);
+      color: #F2F3F7;
+      padding-bottom: 92px;
+    }
+
+    .emb-hero-title {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 18px 0 28px;
+    }
+
+    .emb-index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 32px;
+      padding: 12px 0 8px;
+      background: transparent;
+      border-top: 1px solid #232630;
+      border-bottom: 1px solid #232630;
+      margin-bottom: 42px;
+    }
+
+    .emb-index-btn {
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(242, 243, 247, 0.78);
+      padding: 13px 2px;
+      border-bottom: 1px solid #181A22;
+      transition: color 180ms ease, padding-left 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+
+    .emb-index-btn:hover {
+      color: #FFFFFF;
+      padding-left: 8px;
+      border-bottom-color: #38BDF8;
+    }
+
+    .emb-summary-box {
+      padding: 28px 0;
+      border-top: none;
+      border-bottom: 1px solid #232630;
+      background: transparent;
+      margin-bottom: 52px;
+    }
+
+    .emb-summary-box h3 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .emb-summary-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.79rem;
+      line-height: 1.7;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(242, 243, 247, 0.82);
+    }
+
+    .emb-projects-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 32px;
+    }
+
+    .emb-project {
+      padding: 36px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .emb-project-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .emb-project-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .emb-gallery {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .emb-gallery.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .emb-gallery.cols-1 {
+      grid-template-columns: minmax(0, 760px);
+      justify-content: center;
+    }
+
+    .emb-gallery img {
+      width: 100%;
+      height: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #14151B;
+    }
+
+    .emb-gallery.contain img {
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 6px;
+    }
+
+    .emb-desc {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 0.94rem;
+      line-height: 1.76;
+      color: rgba(242, 243, 247, 0.86);
+    }
+
+    /* ============ PAGE 4: APP & SOFTWARE ============ */
+    #view-app-software {
+      background: #07132E;
+      --tab-glow:
+        radial-gradient(ellipse 62% 52% at 84% 22%, rgba(59, 130, 246, 0.28) 0%, transparent 74%),
+        radial-gradient(ellipse 56% 48% at 18% 76%, rgba(14, 165, 233, 0.20) 0%, transparent 72%);
+      color: #FFFFFF;
+      padding-bottom: 96px;
+    }
+
+    .app-eyebrow {
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 14px 0 24px;
+    }
+
+    .app-project {
+      position: relative;
+      padding: 48px 0 60px;
+    }
+
+    .app-project::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    }
+
+    .app-project:last-of-type::after {
+      display: none;
+    }
+
+    .app-project:last-of-type {
+      border-bottom: none;
+    }
+
+    .app-project-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .app-tech-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .app-tech-pill {
+      padding: 3px 9px;
+      border-radius: 3px;
+      background: #0C1C44;
+      border: 1px solid #1E3B70;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #C7DFF8;
+    }
+
+    .app-project-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+      font-weight: 800;
+      color: var(--app-gold);
+      margin-bottom: 6px;
+    }
+
+    .app-project-subtitle {
+      font-size: clamp(1rem, 1.7vw, 1.24rem);
+      font-weight: 600;
+      color: var(--app-gold);
+      opacity: 0.94;
+    }
+
+    .wasilah-screens {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 820px;
+      margin: 0 auto 28px;
+    }
+
+    .wasilah-screens img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nomnom-screens {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0 auto 30px;
+      align-items: center;
+    }
+
+    .nomnom-screens img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .peetsuh-screens {
+      display: grid;
+      grid-template-columns: 1.5fr 0.75fr 0.75fr;
+      gap: 14px;
+      margin: 0 auto 14px;
+    }
+
+    .peetsuh-screens-bottom {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin: 0 auto 28px;
+    }
+
+    .peetsuh-screens img,
+    .peetsuh-screens-bottom img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .app-bullets-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      background: transparent;
+      border-top: 1px solid #1D3766;
+      padding: 24px 4px 0;
+    }
+
+    .app-bullets {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.84rem;
+      line-height: 1.72;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .app-bullets strong {
+      color: var(--app-gold);
+    }
+
+    .app-footer-action {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    /* ============ PAGE 5: AI/ML HUB ============ */
+    #view-ai-ml {
+      background: #17050B;
+      --tab-glow:
+        radial-gradient(ellipse 68% 48% at 50% 14%, rgba(168, 34, 96, 0.34) 0%, rgba(102, 18, 58, 0.16) 44%, transparent 74%),
+        radial-gradient(ellipse 46% 42% at 20% 78%, rgba(13, 148, 136, 0.20) 0%, transparent 70%),
+        radial-gradient(ellipse 46% 42% at 80% 78%, rgba(192, 56, 174, 0.22) 0%, transparent 70%);
+      color: #FFFFFF;
+      padding-bottom: 96px;
+    }
+
+    .aiml-diagram {
+      max-width: 920px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      font-family: var(--font-sans);
+    }
+
+    .aiml-tier {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 24px 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #3A1221;
+      transition: transform 240ms ease, border-color 240ms ease;
+    }
+
+    .aiml-tier:hover {
+      transform: translateY(-2px);
+      border-bottom-color: #883254;
+    }
+
+    .aiml-tier-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .aiml-tier.tier-ml {
+      border-bottom-color: #5C4418;
+    }
+
+    .aiml-tier.tier-dl {
+      border-bottom-color: #5E361B;
+    }
+
+    .aiml-node-lg {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+      font-weight: 300;
+      color: #FFFFFF;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .aiml-node-md {
+      font-family: var(--font-sans);
+      font-size: clamp(1.25rem, 2.4vw, 1.82rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #F4D06F;
+    }
+
+    .aiml-node-sm {
+      font-family: var(--font-sans);
+      font-size: clamp(1.14rem, 2.1vw, 1.62rem);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #EE9E56;
+    }
+
+    .tree-connector {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .tree-connector svg {
+      overflow: visible;
+    }
+
+    .tree-flow {
+      stroke-dasharray: 5 9;
+      animation: flowDash 1.8s linear infinite;
+    }
+
+    .tree-fork-wrap {
+      width: 100%;
+      max-width: 720px;
+      height: 58px;
+      line-height: 0;
+    }
+
+    .tree-fork-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aiml-branches {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      text-align: left;
+    }
+
+    .aiml-branch {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 26px 24px 20px;
+      border-radius: 4px;
+      background: #210811;
+      border: 1px solid #3D1322;
+      transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .aiml-branch.branch-cv {
+      border-top: 2px solid var(--aiml-cv);
+    }
+
+    .aiml-branch.branch-nlp {
+      border-top: 2px solid var(--aiml-nlp);
+    }
+
+    .aiml-branch:hover {
+      transform: translateY(-2px);
+      border-color: #70263C;
+    }
+
+    .aiml-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.9rem, 1.4vw, 1.04rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      transition: transform 200ms ease, filter 200ms ease;
+      margin-bottom: 16px;
+    }
+
+    .aiml-pill.cv {
+      background: #0B8E7A;
+    }
+
+    .aiml-pill.nlp {
+      background: #B538A3;
+    }
+
+    .aiml-pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .aiml-project-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .aiml-project-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 13px 4px;
+      border-radius: 0;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.88);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #4A1626;
+      transition: color 180ms ease, padding-left 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+
+    .aiml-project-link::after {
+      content: "→";
+      opacity: 0.55;
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .aiml-project-link:hover {
+      color: #FFFFFF;
+      padding-left: 8px;
+      border-bottom-color: #9A3B58;
+    }
+
+    .aiml-project-link:hover::after {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    .aiml-hint {
+      margin-top: 36px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--aiml-gold);
+      opacity: 0.9;
+    }
+
+    /* ============ PAGE 7: COMPUTER VISION ============ */
+    #view-ai-ml::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(181, 56, 163, 0.15), rgba(11, 142, 122, 0.08) 45%, transparent 74%);
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 360ms ease;
+    }
+
+    #view-ai-cv {
+      background: #0D2E2D;
+      --tab-glow:
+        radial-gradient(ellipse 60% 50% at 84% 20%, rgba(20, 184, 166, 0.22) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 45% at 16% 80%, rgba(217, 223, 108, 0.12) 0%, transparent 70%);
+      color: #EEF5F4;
+      padding-bottom: 92px;
+    }
+
+    #view-ai-cv::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 40%), rgba(20, 184, 166, 0.22), rgba(217, 223, 108, 0.08) 44%, transparent 74%);
+      opacity: var(--spot-opacity, 0);
+      transition: opacity 360ms ease;
+    }
+
+    .ai-sub-tabs {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-sub-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(255, 255, 255, 0.85);
+      transition: background var(--transition);
+    }
+
+    .ai-sub-tab:hover,
+    .ai-sub-tab.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .cv-project {
+      padding: 36px 0 54px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .cv-project:last-of-type {
+      border-bottom: none;
+    }
+
+    .cv-title {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(1.4rem, 2.8vw, 2rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .cv-action-center {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .cv-uniable-shot {
+      max-width: 740px;
+      margin: 0 auto 28px;
+    }
+
+    .cv-uniable-shot img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .procircuit-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .procircuit-left {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .procircuit-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mono-bullets {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.72;
+      color: rgba(244, 248, 248, 0.92);
+    }
+
+    .mono-bullets.cv-theme strong {
+      color: var(--cv-accent);
+    }
+
+    /* ============ PAGE 8: NLP, GENERATIVE AI, LLMs & RAG ============ */
+    #view-ai-nlp {
+      background: #3B0940;
+      --tab-glow:
+        radial-gradient(ellipse 60% 52% at 84% 22%, rgba(217, 70, 239, 0.22) 0%, transparent 72%),
+        radial-gradient(ellipse 52% 46% at 16% 80%, rgba(240, 166, 216, 0.14) 0%, transparent 70%);
+      color: #FBF4FC;
+      padding-bottom: 92px;
+    }
+
+    .nlp-project {
+      padding: 38px 0 56px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nlp-project:last-of-type {
+      border-bottom: none;
+    }
+
+    .nlp-title {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(1.35rem, 2.7vw, 1.95rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .pdfmind-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 0.82fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .pdfmind-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pdfmind-grid img,
+    .parse-grid-top img,
+    .parse-grid-bottom img,
+    .cortex-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .parse-grid-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .parse-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .cortex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .mono-bullets.nlp-theme strong {
+      color: var(--nlp-accent);
+    }
+
+    /* ============ PAGE 6: VIDEO EDITING ============ */
+    #view-video-editing {
+      background: #068919;
+      --tab-glow:
+        radial-gradient(ellipse 60% 52% at 82% 20%, rgba(74, 222, 128, 0.24) 0%, transparent 72%),
+        radial-gradient(ellipse 50% 46% at 18% 82%, rgba(250, 204, 21, 0.14) 0%, transparent 70%);
+      color: #FFFFFF;
+      padding-bottom: 88px;
+    }
+
+    .vid-fiverr-card {
+      max-width: 560px;
+      margin: 18px auto 18px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+      background: #FFFFFF;
+    }
+
+    .vid-stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 14px 0 18px;
+      color: #FFD02F;
+    }
+
+    .vid-stars svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      animation: starGlow 3.2s ease-in-out infinite;
+    }
+    .vid-stars svg:nth-child(2) { animation-delay: 0.2s; }
+    .vid-stars svg:nth-child(3) { animation-delay: 0.4s; }
+    .vid-stars svg:nth-child(4) { animation-delay: 0.6s; }
+    .vid-stars svg:nth-child(5) { animation-delay: 0.8s; }
+
+    .vid-bio {
+      max-width: 780px;
+      margin: 0 auto 38px;
+      background: #057A16;
+      border: 1px solid #16AB2C;
+      border-radius: 12px;
+      padding: 24px 28px;
+    }
+
+    .vid-bio h2 {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .vid-bio ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .vid-proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 0 auto 22px;
+    }
+
+    .vid-proof-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    .vid-nasa-card {
+      max-width: 580px;
+      margin: 0 auto 34px;
+    }
+
+    .vid-nasa-card img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .vid-highlights {
+      max-width: 820px;
+      margin: 0 auto 38px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .vid-socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .vid-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #0B190E;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      transition: transform var(--transition);
+    }
+
+    .vid-social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .vid-social-btn.fiverr {
+      background: #1DBF73;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+    }
+
+    /* ============ PAGE 9: SIDE VENTURES / CERTIFICATES ============ */
+    #view-side-ventures {
+      background: #070D20;
+      --tab-glow:
+        radial-gradient(ellipse 60% 52% at 84% 18%, rgba(217, 70, 128, 0.18) 0%, transparent 72%),
+        radial-gradient(ellipse 52% 46% at 16% 78%, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+      color: #F4F6FC;
+      padding-bottom: 92px;
+    }
+
+    .cert-page-title {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 18px 0 42px;
+    }
+
+    .cert-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .cert-row {
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .cert-num {
+      font-family: var(--font-sans);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .cert-card {
+      background: var(--cert-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .cert-card:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .cert-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .deloitte-bottom {
+      display: grid;
+      grid-template-columns: 1.65fr 0.72fr;
+      gap: 12px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .cert-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .cert-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(244, 246, 252, 0.9);
+    }
+
+    .cert-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #10B981;
+      color: #051A12;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: filter var(--transition);
+    }
+
+    .cert-verify-link:hover {
+      filter: brightness(1.1);
+    }
+
+    /* ============ FOOTER ============ */
+    .site-footer {
+      background: #09070A;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 24px;
+      color: rgba(244, 244, 246, 0.65);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* ============ LIGHTBOX MODAL ============ */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 6, 10, 0.96);
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: viewFadeIn 180ms ease-out;
+    }
+
+    .lightbox-img {
+      max-width: min(1100px, 94vw);
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* ============ TOAST & BACK-TO-TOP ============ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #17131A;
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 70, 128, 0.55);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 250;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #171117;
+      border: 1px solid #3D2E3A;
+      color: #FFFFFF;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .scroll-top-btn.visible {
+      display: flex;
+    }
+
+    .scroll-top-btn:hover {
+      transform: translateY(-2px);
+      background: var(--home-rose);
+      border-color: var(--home-rose);
+    }
+
+    /* ============ RESPONSIVE BREAKPOINTS & COMPACT MOBILE MODE ============ */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: inline-flex;
+      }
+      .game-bento {
+        grid-template-columns: 1fr 1fr;
+      }
+      .game-bento .bento-col:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Compact Desktop-Proportioned Portrait / Mobile Mode (width < height OR <= 760px) */
+    html.is-portrait .nav-links,
+    html.is-compact .nav-links {
+      display: none !important;
+    }
+    html.is-portrait .nav-toggle,
+    html.is-compact .nav-toggle {
+      display: inline-flex !important;
+      width: 34px;
+      height: 34px;
+    }
+    html.is-portrait .site-nav,
+    html.is-compact .site-nav {
+      height: 48px;
+    }
+    html.is-portrait .nav-inner,
+    html.is-compact .nav-inner {
+      padding: 0 14px;
+    }
+    html.is-portrait .nav-brand,
+    html.is-compact .nav-brand {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      gap: 7px;
+    }
+    html.is-portrait .nav-diamond,
+    html.is-compact .nav-diamond {
+      width: 9px;
+      height: 9px;
+    }
+    html.is-portrait .container,
+    html.is-portrait .container-narrow,
+    html.is-compact .container,
+    html.is-compact .container-narrow {
+      padding: 0 14px;
+    }
+    html.is-portrait .back-bar,
+    html.is-compact .back-bar {
+      padding: 14px 0 6px;
+    }
+    html.is-portrait .back-link,
+    html.is-compact .back-link {
+      font-size: 0.68rem;
+      padding: 4px 9px;
+    }
+    html.is-portrait .icon-action-btn,
+    html.is-portrait .cert-btn,
+    html.is-portrait .itch-btn,
+    html.is-compact .icon-action-btn,
+    html.is-compact .cert-btn,
+    html.is-compact .itch-btn {
+      padding: 6px 11px;
+      font-size: 0.7rem;
+      gap: 6px;
+      border-radius: 6px;
+    }
+    html.is-portrait .icon-action-btn svg,
+    html.is-compact .icon-action-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Home: preserve crisp 2-column desktop feel scaled down cleanly */
+    html.is-portrait .home-hero,
+    html.is-compact .home-hero {
+      padding: 24px 0 32px;
+    }
+    html.is-portrait .hero-grid,
+    html.is-compact .hero-grid {
+      grid-template-columns: minmax(0, 1.32fr) minmax(138px, 0.72fr);
+      gap: 18px;
+      align-items: start;
+    }
+    html.is-portrait .hero-diamond,
+    html.is-compact .hero-diamond {
+      width: 14px;
+      height: 14px;
+      margin-bottom: 12px;
+    }
+    html.is-portrait .hero-title,
+    html.is-compact .hero-title {
+      font-size: clamp(1.25rem, 4.4vw, 2.05rem);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    html.is-portrait .hero-subtitle,
+    html.is-compact .hero-subtitle {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    html.is-portrait .category-grid,
+    html.is-compact .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+      margin-bottom: 20px;
+    }
+    html.is-portrait .cat-btn,
+    html.is-compact .cat-btn {
+      padding: 8px 10px;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+    }
+    html.is-portrait .cat-btn .chevron,
+    html.is-compact .cat-btn .chevron {
+      font-size: 0.8rem;
+    }
+    html.is-portrait .edu-list,
+    html.is-compact .edu-list {
+      gap: 10px;
+    }
+    html.is-portrait .edu-item,
+    html.is-compact .edu-item {
+      gap: 10px;
+    }
+    html.is-portrait .edu-icon,
+    html.is-compact .edu-icon {
+      width: 17px;
+      height: 17px;
+    }
+    html.is-portrait .edu-school,
+    html.is-compact .edu-school {
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+    }
+    html.is-portrait .edu-meta,
+    html.is-compact .edu-meta {
+      font-size: 0.58rem;
+      line-height: 1.5;
+    }
+    html.is-portrait .hero-right,
+    html.is-compact .hero-right {
+      align-items: center;
+    }
+    html.is-portrait .browser-card,
+    html.is-compact .browser-card {
+      max-width: 196px;
+      border-radius: 10px;
+      padding: 0 6px 6px;
+    }
+    html.is-portrait .browser-bar,
+    html.is-compact .browser-bar {
+      height: 18px;
+    }
+    html.is-portrait .browser-dots span,
+    html.is-compact .browser-dots span {
+      width: 5px;
+      height: 5px;
+    }
+    html.is-portrait .browser-dob,
+    html.is-compact .browser-dob {
+      font-size: 0.6rem;
+      padding-top: 5px;
+      letter-spacing: 0.08em;
+    }
+    html.is-portrait .hero-socials,
+    html.is-compact .hero-socials {
+      width: 100%;
+      max-width: 280px;
+      margin-top: 12px;
+      gap: 8px;
+      padding-left: 0;
+    }
+    html.is-portrait .social-row,
+    html.is-compact .social-row {
+      font-size: 0.66rem;
+      gap: 6px 8px;
+      letter-spacing: 0.03em;
+    }
+    html.is-portrait .social-row > a,
+    html.is-compact .social-row > a {
+      gap: 8px !important;
+    }
+    html.is-portrait .social-badge,
+    html.is-compact .social-badge {
+      width: 23px;
+      height: 23px;
+      border-radius: 6px;
+    }
+    html.is-portrait .social-badge svg,
+    html.is-compact .social-badge svg {
+      width: 12px;
+      height: 12px;
+    }
+    html.is-portrait .copy-email-btn,
+    html.is-compact .copy-email-btn {
+      font-size: 0.54rem;
+      padding: 2px 5px;
+    }
+    html.is-portrait .profile-summary,
+    html.is-compact .profile-summary {
+      padding: 18px 0 48px;
+    }
+    html.is-portrait .summary-header,
+    html.is-compact .summary-header {
+      min-height: 62px;
+      margin-bottom: 12px;
+    }
+    html.is-portrait .summary-blob,
+    html.is-compact .summary-blob {
+      width: 96px;
+      left: -10px;
+    }
+    html.is-portrait .summary-title,
+    html.is-compact .summary-title {
+      font-size: 1rem;
+    }
+    html.is-portrait .summary-body,
+    html.is-compact .summary-body {
+      margin-left: 0;
+      font-size: 0.78rem;
+      line-height: 1.62;
+    }
+    html.is-portrait .summary-list,
+    html.is-compact .summary-list {
+      gap: 8px;
+      margin: 12px 0 14px 16px;
+    }
+
+    /* Game Dev: keep sleek side-by-side spotlights, 3-col tiles, 2-col bento */
+    html.is-portrait .error404-spotlight,
+    html.is-compact .error404-spotlight {
+      grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.25fr);
+      gap: 18px;
+      margin-top: 22px;
+      padding-top: 22px;
+    }
+    html.is-portrait .spotlight-title,
+    html.is-compact .spotlight-title {
+      font-size: 1.02rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+    html.is-portrait .spotlight-intro,
+    html.is-compact .spotlight-intro {
+      font-size: 0.68rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    html.is-portrait .spotlight-subhead,
+    html.is-compact .spotlight-subhead {
+      font-size: 0.7rem;
+      margin: 12px 0 6px;
+    }
+    html.is-portrait .game-showcase-section,
+    html.is-compact .game-showcase-section {
+      margin-top: 28px;
+    }
+    html.is-portrait .game-grid,
+    html.is-compact .game-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    html.is-portrait .game-tile-title-card,
+    html.is-compact .game-tile-title-card {
+      border-width: 7px;
+      padding: 10px;
+    }
+    html.is-portrait .game-tile-title-card span,
+    html.is-compact .game-tile-title-card span {
+      font-size: 0.85rem;
+    }
+    html.is-portrait .game-tile-label,
+    html.is-compact .game-tile-label {
+      font-size: 0.6rem;
+      padding: 16px 8px 6px;
+    }
+    html.is-portrait .winner-badge-overlay,
+    html.is-compact .winner-badge-overlay {
+      width: 38px;
+      height: 38px;
+    }
+    html.is-portrait .game-bento,
+    html.is-compact .game-bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    html.is-portrait .bento-card,
+    html.is-compact .bento-card {
+      padding: 13px 13px;
+    }
+    html.is-portrait .bento-title,
+    html.is-compact .bento-title {
+      font-size: 0.72rem;
+      margin-bottom: 7px;
+    }
+    html.is-portrait .bento-text,
+    html.is-portrait .bento-list,
+    html.is-compact .bento-text,
+    html.is-compact .bento-list {
+      font-size: 0.64rem;
+      line-height: 1.55;
+      gap: 6px;
+    }
+
+    /* Embedded & Hardware: 2-col directory + keep 3-col galleries side-by-side! */
+    html.is-portrait .emb-hero-title,
+    html.is-compact .emb-hero-title {
+      font-size: 1.18rem;
+      margin: 10px 0 16px;
+    }
+    html.is-portrait .emb-index,
+    html.is-compact .emb-index {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 16px;
+      margin-bottom: 24px;
+    }
+    html.is-portrait .emb-index-btn,
+    html.is-compact .emb-index-btn {
+      font-size: 0.66rem;
+      padding: 8px 2px;
+    }
+    html.is-portrait .emb-summary-box,
+    html.is-compact .emb-summary-box {
+      padding: 16px 0;
+      margin-bottom: 28px;
+    }
+    html.is-portrait .emb-summary-box ul,
+    html.is-compact .emb-summary-box ul {
+      font-size: 0.68rem;
+      line-height: 1.55;
+    }
+    html.is-portrait .emb-projects-heading,
+    html.is-compact .emb-projects-heading {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+    html.is-portrait .emb-project,
+    html.is-compact .emb-project {
+      padding: 22px 0;
+    }
+    html.is-portrait .emb-project-title,
+    html.is-compact .emb-project-title {
+      font-size: 0.84rem;
+    }
+    html.is-portrait .emb-gallery.cols-3,
+    html.is-compact .emb-gallery.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    html.is-portrait .emb-gallery.cols-1,
+    html.is-compact .emb-gallery.cols-1 {
+      grid-template-columns: minmax(0, 460px);
+    }
+    html.is-portrait .emb-gallery img,
+    html.is-compact .emb-gallery img {
+      max-height: 220px;
+      border-radius: 6px;
+    }
+    html.is-portrait .emb-desc,
+    html.is-portrait .emb-bullets-list,
+    html.is-compact .emb-desc,
+    html.is-compact .emb-bullets-list {
+      font-size: 0.76rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    /* App & Software: 2-col index, compact multi-col galleries (NomNom 5-col!), crisp specs */
+    html.is-portrait .app-eyebrow,
+    html.is-compact .app-eyebrow {
+      font-size: 0.72rem;
+      margin: 8px 0 12px;
+    }
+    html.is-portrait .app-jump-bar,
+    html.is-compact .app-jump-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 16px;
+      margin: 6px 0 22px;
+    }
+    html.is-portrait .app-jump-btn,
+    html.is-compact .app-jump-btn {
+      font-size: 0.66rem;
+      padding: 8px 2px;
+    }
+    html.is-portrait .app-section-banner h2,
+    html.is-compact .app-section-banner h2 {
+      font-size: 0.9rem;
+    }
+    html.is-portrait .app-section-banner span,
+    html.is-compact .app-section-banner span {
+      font-size: 0.64rem;
+    }
+    html.is-portrait .app-project,
+    html.is-compact .app-project {
+      padding: 24px 0 32px;
+    }
+    html.is-portrait .app-tech-pill,
+    html.is-compact .app-tech-pill {
+      font-size: 0.6rem;
+      padding: 2px 6px;
+    }
+    html.is-portrait .app-project-title,
+    html.is-compact .app-project-title {
+      font-size: 1.24rem;
+    }
+    html.is-portrait .app-project-subtitle,
+    html.is-compact .app-project-subtitle {
+      font-size: 0.8rem;
+    }
+    html.is-portrait .nomnom-screens,
+    html.is-compact .nomnom-screens {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    html.is-portrait .nomnom-screens img,
+    html.is-compact .nomnom-screens img {
+      border-radius: 7px;
+    }
+    html.is-portrait .app-two-col,
+    html.is-portrait .peetsuh-screens-bottom,
+    html.is-compact .app-two-col,
+    html.is-compact .peetsuh-screens-bottom {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    html.is-portrait .peetsuh-screens,
+    html.is-compact .peetsuh-screens {
+      grid-template-columns: 1.4fr 0.8fr 0.8fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    html.is-portrait .wasilah-screens,
+    html.is-portrait .cloud-diagram-wrap,
+    html.is-compact .wasilah-screens,
+    html.is-compact .cloud-diagram-wrap {
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+    html.is-portrait .app-bullets-wrap,
+    html.is-compact .app-bullets-wrap {
+      padding: 16px 2px 0;
+    }
+    html.is-portrait .app-bullets,
+    html.is-compact .app-bullets {
+      font-size: 0.68rem;
+      line-height: 1.58;
+      gap: 7px;
+    }
+
+    /* AI/ML Hub: keep symmetrical 2-column branches + curved SVG fork! */
+    html.is-portrait .aiml-diagram,
+    html.is-compact .aiml-diagram {
+      margin-top: 12px;
+    }
+    html.is-portrait .aiml-tier,
+    html.is-compact .aiml-tier {
+      padding: 6px 14px 8px;
+    }
+    html.is-portrait .aiml-tier-kicker,
+    html.is-compact .aiml-tier-kicker {
+      font-size: 0.56rem;
+    }
+    html.is-portrait .aiml-node-lg,
+    html.is-compact .aiml-node-lg {
+      font-size: 1.24rem;
+    }
+    html.is-portrait .aiml-node-md,
+    html.is-compact .aiml-node-md {
+      font-size: 0.98rem;
+    }
+    html.is-portrait .aiml-node-sm,
+    html.is-compact .aiml-node-sm {
+      font-size: 0.9rem;
+    }
+    html.is-portrait .tree-connector svg,
+    html.is-compact .tree-connector svg {
+      height: 30px;
+    }
+    html.is-portrait .tree-fork-wrap,
+    html.is-compact .tree-fork-wrap {
+      display: block;
+      height: 38px;
+    }
+    html.is-portrait .aiml-branches,
+    html.is-compact .aiml-branches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 0;
+    }
+    html.is-portrait .aiml-branch,
+    html.is-compact .aiml-branch {
+      padding: 14px 12px 12px;
+    }
+    html.is-portrait .aiml-pill,
+    html.is-compact .aiml-pill {
+      font-size: 0.7rem;
+      padding: 6px 11px;
+      margin-bottom: 10px;
+    }
+    html.is-portrait .aiml-project-link,
+    html.is-compact .aiml-project-link {
+      font-size: 0.72rem;
+      padding: 8px 2px;
+    }
+    html.is-portrait .aiml-hint,
+    html.is-compact .aiml-hint {
+      font-size: 0.72rem;
+      margin-top: 20px;
+    }
+
+    /* Computer Vision & NLP: keep 2-col & 3-col compact grids + crisp mono bullets */
+    html.is-portrait .cv-title,
+    html.is-portrait .nlp-title,
+    html.is-compact .cv-title,
+    html.is-compact .nlp-title {
+      font-size: 1.12rem;
+      margin-bottom: 12px;
+    }
+    html.is-portrait .cv-project,
+    html.is-portrait .nlp-project,
+    html.is-compact .cv-project,
+    html.is-compact .nlp-project {
+      padding: 22px 0 32px;
+    }
+    html.is-portrait .cv-uniable-shot,
+    html.is-compact .cv-uniable-shot {
+      max-width: 440px;
+      margin-bottom: 18px;
+    }
+    html.is-portrait .procircuit-grid,
+    html.is-portrait .pdfmind-grid,
+    html.is-portrait .parse-grid-top,
+    html.is-portrait .cortex-grid,
+    html.is-compact .procircuit-grid,
+    html.is-compact .pdfmind-grid,
+    html.is-compact .parse-grid-top,
+    html.is-compact .cortex-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    html.is-portrait .parse-grid-bottom,
+    html.is-compact .parse-grid-bottom {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    html.is-portrait .mono-bullets,
+    html.is-compact .mono-bullets {
+      font-size: 0.72rem;
+      line-height: 1.58;
+      gap: 7px;
+    }
+
+    /* Video Editing & Certificates: compact proportions, side-by-side proof & numbered rows */
+    html.is-portrait .vid-fiverr-card,
+    html.is-compact .vid-fiverr-card {
+      max-width: 340px;
+    }
+    html.is-portrait .vid-stars svg,
+    html.is-compact .vid-stars svg {
+      width: 22px;
+      height: 22px;
+    }
+    html.is-portrait .vid-bio,
+    html.is-compact .vid-bio {
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    html.is-portrait .vid-bio h2,
+    html.is-compact .vid-bio h2 {
+      font-size: 0.96rem;
+    }
+    html.is-portrait .vid-bio ul,
+    html.is-compact .vid-bio ul {
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+    html.is-portrait .vid-proof-grid,
+    html.is-compact .vid-proof-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 540px;
+    }
+    html.is-portrait .vid-nasa-card,
+    html.is-compact .vid-nasa-card {
+      max-width: 380px;
+      margin-bottom: 22px;
+    }
+    html.is-portrait .vid-highlights,
+    html.is-compact .vid-highlights {
+      font-size: 0.72rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    html.is-portrait .cert-page-title,
+    html.is-compact .cert-page-title {
+      font-size: 1.25rem;
+      margin: 12px 0 22px;
+    }
+    html.is-portrait .leadership-section,
+    html.is-compact .leadership-section {
+      margin: 10px auto 38px;
+    }
+    html.is-portrait .leadership-card,
+    html.is-compact .leadership-card {
+      padding: 18px 0;
+    }
+    html.is-portrait .leadership-role,
+    html.is-compact .leadership-role {
+      font-size: 0.98rem;
+    }
+    html.is-portrait .leadership-sub,
+    html.is-compact .leadership-sub {
+      font-size: 0.64rem;
+    }
+    html.is-portrait .leadership-list,
+    html.is-compact .leadership-list {
+      font-size: 0.76rem;
+      line-height: 1.58;
+      gap: 7px;
+    }
+    html.is-portrait .cert-list,
+    html.is-compact .cert-list {
+      gap: 24px;
+      max-width: 560px;
+    }
+    html.is-portrait .cert-row,
+    html.is-compact .cert-row {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 10px;
+    }
+    html.is-portrait .cert-num,
+    html.is-compact .cert-num {
+      font-size: 1.15rem;
+    }
+    html.is-portrait .cert-card,
+    html.is-compact .cert-card {
+      padding: 12px;
+    }
+    html.is-portrait .deloitte-bottom,
+    html.is-compact .deloitte-bottom {
+      grid-template-columns: 1.65fr 0.72fr;
+      gap: 8px;
+    }
+    html.is-portrait .cert-caption,
+    html.is-compact .cert-caption {
+      font-size: 0.72rem;
+    }
+    html.is-portrait .site-footer,
+    html.is-compact .site-footer {
+      padding: 18px 14px;
+      font-size: 0.7rem;
+    }
+
+    /* Standard & narrow phone polish (<= 560px): zero horizontal overflow, balanced compact proportions */
+    @media (max-width: 560px) {
+      html.is-portrait .hero-grid,
+      html.is-compact .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      html.is-portrait .hero-right,
+      html.is-compact .hero-right {
+        width: 100%;
+        align-items: center;
+      }
+      html.is-portrait .browser-card,
+      html.is-compact .browser-card {
+        max-width: 188px;
+      }
+      html.is-portrait .hero-socials,
+      html.is-compact .hero-socials {
+        max-width: 100%;
+      }
+      html.is-portrait .cat-btn,
+      html.is-compact .cat-btn {
+        font-size: 0.6rem;
+        padding: 9px 10px;
+        letter-spacing: 0.08em;
+      }
+      html.is-portrait .emb-index,
+      html.is-compact .emb-index,
+      html.is-portrait .app-jump-bar,
+      html.is-compact .app-jump-bar {
+        grid-template-columns: 1fr;
+      }
+      html.is-portrait .error404-spotlight,
+      html.is-compact .error404-spotlight {
+        grid-template-columns: 1fr;
+      }
+      html.is-portrait .error404-media,
+      html.is-compact .error404-media {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+      html.is-portrait .game-bento,
+      html.is-compact .game-bento {
+        grid-template-columns: 1fr;
+      }
+      html.is-portrait .aiml-branches,
+      html.is-compact .aiml-branches {
+        grid-template-columns: 1fr;
+      }
+      html.is-portrait .tree-fork-wrap,
+      html.is-compact .tree-fork-wrap {
+        display: none;
+      }
+      html.is-portrait .nomnom-screens,
+      html.is-compact .nomnom-screens {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <button class="nav-brand" data-route="home" aria-label="Go to Home">
+        <span class="nav-diamond" aria-hidden="true"></span>
+        <span>M Muneeb Javed</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Portfolio sections">
+        <button class="nav-btn active" data-route="home">Home</button>
+        <button class="nav-btn" data-route="game-dev">Game Dev</button>
+        <button class="nav-btn" data-route="embedded">Embedded</button>
+        <button class="nav-btn" data-route="ai-ml">AI/ML</button>
+        <button class="nav-btn" data-route="app-software">App &amp; Software</button>
+        <button class="nav-btn" data-route="video-editing">Video Editing</button>
+        <button class="nav-btn" data-route="side-ventures">Certificates</button>
+      </nav>
+
+      <button class="nav-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Side navigation menu">
+    <div class="drawer-header">
+      <span class="drawer-brand">
+        <span class="nav-diamond" aria-hidden="true"></span>
+        <span>M Muneeb Javed</span>
+      </span>
+      <button class="drawer-close" id="drawerCloseBtn" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <div class="drawer-group-label">Portfolio</div>
+    <button class="nav-btn active" data-route="home"><span><span class="nav-num">01</span>Home</span></button>
+    <button class="nav-btn" data-route="game-dev"><span><span class="nav-num">02</span>Game Dev</span></button>
+    <button class="nav-btn" data-route="embedded"><span><span class="nav-num">03</span>Embedded &amp; Hardware</span></button>
+    <button class="nav-btn" data-route="app-software"><span><span class="nav-num">04</span>App &amp; Software</span></button>
+    <button class="nav-btn" data-route="video-editing"><span><span class="nav-num">05</span>Video Editing</span></button>
+    <button class="nav-btn" data-route="side-ventures"><span><span class="nav-num">06</span>Certificates</span></button>
+
+    <div class="drawer-group-label">AI / ML Track</div>
+    <button class="nav-btn" data-route="ai-ml"><span><span class="nav-num">07</span>AI/ML Hub</span></button>
+    <button class="nav-btn sub-item" data-route="ai-cv"><span>&rsaquo; Computer Vision</span></button>
+    <button class="nav-btn sub-item" data-route="ai-nlp"><span>&rsaquo; NLP, GenAI, LLMs &amp; RAG</span></button>
+
+    <div class="drawer-footer">
+      <a class="drawer-social" href="mailto:muneebjay@gmail.com">Email</a>
+      <a class="drawer-social" href="https://github.com/muneebjvd" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="drawer-social" href="https://linkedin.com/in/mmuneebjaved" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="drawer-social" href="https://instagram.com/muneebjay" target="_blank" rel="noopener noreferrer">IG</a>
+    </div>
+  </aside>
+
+  <!-- ==================== VIEW 1: HOME ==================== -->
+  <main id="view-home" class="view-section active">
+    <section class="home-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-diamond" aria-hidden="true"></div>
+            <h1 class="hero-title">M Muneeb Javed</h1>
+            <p class="hero-subtitle">
+              Computer Engineer | AI/ML, Game Developer &amp; Embedded Systems | Bridging Deep Learning with Interactive Media
+            </p>
+
+            <div class="category-grid" role="navigation" aria-label="Portfolio categories">
+              <button class="cat-btn" data-route="game-dev">
+                <span>Game Dev</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+              <button class="cat-btn" data-route="embedded">
+                <span>Embedded &amp; Hardware</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+              <button class="cat-btn" data-route="ai-ml">
+                <span>AI/ML</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+              <button class="cat-btn" data-route="app-software">
+                <span>App &amp; Software</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+              <button class="cat-btn" data-route="video-editing">
+                <span>Video Editing</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+              <button class="cat-btn" data-route="side-ventures">
+                <span>Side Ventures</span>
+                <span class="chevron" aria-hidden="true">&rsaquo;</span>
+              </button>
+            </div>
+
+            <div class="edu-list">
+              <div class="edu-item">
+                <svg class="edu-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.72L5 12.9v3.82c0 1.66 3.13 3.28 7 3.28s7-1.62 7-3.28V12.9l-7 3.82z"/>
+                </svg>
+                <div>
+                  <div class="edu-school">Information Technology University</div>
+                  <ul class="edu-meta">
+                    <li>BS Computer Engineering</li>
+                    <li>Batch 2023–2027</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="edu-item">
+                <svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                </svg>
+                <div>
+                  <div class="edu-school">BISE Lahore Board</div>
+                  <ul class="edu-meta">
+                    <li>FSC Pre Engineering</li>
+                    <li>Matric</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="browser-card">
+              <div class="browser-bar" aria-hidden="true">
+                <div class="browser-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url-line"></div>
+              </div>
+              <div class="browser-photo-wrap">
+                <img src="./images/portrait.webp" alt="Portrait of M Muneeb Javed" class="zoomable" data-caption="M Muneeb Javed - Computer Engineer" />
+              </div>
+              <div class="browser-dob">DOB: 04-11-2004</div>
+            </div>
+
+            <div class="hero-socials">
+              <div class="social-row">
+                <a href="mailto:muneebjay@gmail.com" style="display:inline-flex;align-items:center;gap:14px;">
+                  <span class="social-badge circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                  </span>
+                  <span>MUNEEBJAY@GMAIL.COM</span>
+                </a>
+                <button class="copy-email-btn" id="copyEmailBtn" type="button" title="Copy email address">Copy</button>
+              </div>
+
+              <a class="social-row" href="https://linkedin.com/in/mmuneebjaved" target="_blank" rel="noopener noreferrer">
+                <span class="social-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </span>
+                <span>/MMUNEEBJAVED</span>
+              </a>
+
+              <a class="social-row" href="https://instagram.com/muneebjay" target="_blank" rel="noopener noreferrer">
+                <span class="social-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </span>
+                <span>/MUNEEBJAY</span>
+              </a>
+
+              <a class="social-row" href="https://github.com/muneebjvd" target="_blank" rel="noopener noreferrer">
+                <span class="social-badge circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                </span>
+                <span>/MUNEEBJVD</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-summary">
+      <div class="container">
+        <div class="summary-header">
+          <img class="summary-blob" src="./images/summary_blob.webp" alt="" aria-hidden="true" />
+          <h2 class="summary-title">Profile Summary</h2>
+        </div>
+
+        <div class="summary-body">
+          <p>
+            I am a Computer Engineering student (Batch 2023–2027) at Information Technology University who thrives at the intersection of logic, data, and creativity. My work spans the complete engineering spectrum: I train advanced deep learning models, program embedded microcontrollers (STM32, RISC-V), design highly optimized mechanics in Unity3D, and architect full-stack applications.
+          </p>
+          <p>
+            I believe the best digital experiences are built on a foundation of robust architecture. My portfolio reflects this across four core disciplines:
+          </p>
+          <ul class="summary-list">
+            <li><strong>Artificial Intelligence:</strong> I have engineered full-stack, privacy-first AI tools like Cortex Ledger (a local RAG platform) and Parse (an AI CV screening engine) using frameworks like Next.js, FastAPI, and TensorFlow.</li>
+            <li><strong>Software &amp; App Development:</strong> I architect scalable web and mobile ecosystems, including a localized food delivery platform (NomNom) and an NLP-integrated e-commerce system (Peetsuh). My expertise spans modern frameworks like Flutter, Next.js, and React, backed by robust relational databases and secure backend architectures.</li>
+            <li><strong>Game Development:</strong> With industry experience from Game Storm Studios, I specialize in rapid prototyping, hands-on asset pipeline management, and pushing the technical limits of the Unity engine. This technical rigor earned my custom-scripted hybrid horror game, Error 404, 1st Prize at the 2026 GDG CodeRush Game Jam.</li>
+            <li><strong>Hardware Engineering:</strong> I have designed and synthesized complex digital analog circuits, including pipelined processors and environmental monitoring systems using Verilog HDL and physical robotics.</li>
+          </ul>
+          <p>
+            Beyond the code, I am a top-rated freelance filmmaker and a recognized problem solver. I am driven by the challenge of merging engineering precision with compelling storytelling to build the next generation of interactive technology.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: GAME DEV ==================== -->
+  <section id="view-game-dev" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+        <a class="icon-action-btn" href="https://munoob.itch.io/error404" target="_blank" rel="noopener noreferrer">Play Error 4-0-4 on itch.io &nearr;</a>
+      </div>
+
+      <!-- Error 4-0-4 Deep Dive Spotlight -->
+      <article class="error404-spotlight flagship-top" id="error404-spotlight">
+        <div class="error404-media">
+          <img class="zoomable" src="./images/game_error404_hero.webp" alt="Error 4-0-4 liminal horror hallway screenshot" data-caption="Error 4-0-4 - 3D Liminal Corridor transitioning into 2D Breach Dimensions" />
+
+          <div class="error404-actions">
+            <button type="button" class="cert-btn" id="error404TrophyBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+              Winner Trophy &amp; Award
+            </button>
+            <img id="error404TrophyImg" src="./images/game_trophy.webp" alt="GDG CodeRush 2026 Winner of Game Jam Trophy - Muhammad Muneeb Javed" style="display:none;" />
+
+            <a class="icon-action-btn" href="https://github.com/muneebjvd/error404" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
+
+            <a class="itch-btn" href="https://munoob.itch.io/error404" target="_blank" rel="noopener noreferrer">
+              Available on itch.io &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="spotlight-title">Error 4-0-4 | GDG CodeRush Winner</h2>
+          <p class="spotlight-intro">
+            Error 4-0-4 is an atmospheric, psychological horror-puzzle game built around spatial loops and dimensional shift mechanics. The game forces players to navigate a 3D liminal environment that transitions into three distinct 2D "Breach" dimensions, each with its own unique physics and mechanical identity.
+          </p>
+
+          <h3 class="spotlight-subhead">Code Implementation &amp; Unity Features</h3>
+          <ul class="bento-list">
+            <li><strong>Core Architecture:</strong> Developed within the Unity Engine using entirely custom C# scripting, utilizing zero pre-built or third-party script packages.</li>
+            <li><strong>State Management:</strong> Built on a CoreGameLogic singleton pattern to maintain global state integrity across five distinct scenes, utilizing PlayerPrefs to track progression.</li>
+            <li><strong>Spatial Loop System:</strong> Engineered a "Slam Shut" conditional door algorithm that physically locks down and resets the path if the player deviates from required patterns.</li>
+            <li><strong>Custom AI &amp; Pathfinding:</strong> Programmed a Ghost AI stalker that uses a custom triple-raycast steering system to dynamically adjust its heading and avoid wall colliders, built entirely without Unity's NavMesh.</li>
+            <li><strong>Asynchronous Loading:</strong> Implemented asynchronous scene loading using AsyncOperation alongside a custom transition handler to eliminate frame drops and maintain atmospheric continuity.</li>
+            <li><strong>2D Physics Modules:</strong> Extended Unity's 2D Rigidbody dynamics with custom variables (like a slip factor for vehicle drifting) and implemented custom BoxCast ground-checking for pixel-perfect jumping in 2D dimensions.</li>
+          </ul>
+
+          <h3 class="spotlight-subhead">Assets &amp; Optimization</h3>
+          <ul class="bento-list">
+            <li><strong>Asset Creation:</strong> Over 91% of all in-game assets are original, self-authored works created specifically for this project.</li>
+            <li><strong>External Sourcing:</strong> The remaining 9% of assets were sourced from the Unity Asset Store and Freesound.org under applicable licenses.</li>
+            <li><strong>Aesthetic Direction:</strong> Leveraged a low-fidelity PS1 retro visual language, relying on environmental storytelling rather than high-resolution textures to create uncanny dread.</li>
+            <li><strong>Hardware Optimization:</strong> Architecturally optimized to run smoothly on low-end PC hardware (systems with 8 GB RAM and no dedicated GPU) by maintaining disciplined polygon budgets and deliberately avoiding expensive shader effects.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Tilasmi - Ongoing 3D Retro Fantasy Adventure Spotlight -->
+      <article class="error404-spotlight" id="tilasmi-spotlight">
+        <div class="error404-media">
+          <img class="zoomable" src="./images/game_tilasmi.webp" alt="Tilasmi - A 4:00 AM Retro Adventure key art" data-caption="Tilasmi - 3D Retro Fantasy Adventure Game (In Development, Unity URP)" />
+        </div>
+
+        <div>
+          <div style="margin-bottom:12px;">
+            <span class="status-badge"><span class="dot"></span> Ongoing &middot; In Development</span>
+          </div>
+          <h2 class="spotlight-title">Tilasmi - 3D Retro Fantasy Adventure Game</h2>
+          <p class="spotlight-intro">
+            An original atmospheric 3D adventure game set in a moonlit 4 a.m. neighborhood and park, styled after 1990s CGI and PlayStation 2 visuals in Unity URP.
+          </p>
+
+          <h3 class="spotlight-subhead">Architecture, Art Direction &amp; Systems</h3>
+          <ul class="bento-list">
+            <li><strong>Art Direction &amp; Pipeline:</strong> Developing an original atmospheric 3D adventure game set in a moonlit 4 a.m. neighborhood and park, styled after 1990s CGI and PlayStation 2 visuals in Unity URP.</li>
+            <li><strong>Character &amp; Animation Systems:</strong> Built a custom 3D character workflow combining Hunyuan 3D asset generation, Mixamo skeletal rigging, and custom C# PlayerMover and MysticCamera controllers with tuned jump physics and collision smoothing.</li>
+            <li><strong>Low-End Optimization:</strong> Engineered disciplined polygon budgets, retro shaders, and lightweight lighting to run smoothly on low-end PC hardware.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Game Projects 10-Tile Showcase Grid -->
+      <div class="game-showcase-section">
+        <div class="game-grid">
+          <div class="game-tile game-tile-title-card">
+            <span>Game<br />Projects</span>
+          </div>
+
+          <div class="game-tile">
+            <img class="winner-badge-overlay" src="./images/game_winner_badge.webp" alt="1st Winner GDG CodeRush" />
+            <img class="tile-img zoomable" src="./images/game_error404_thumb.webp" alt="Error 4-0-4 - 1st Prize Winner" data-caption="Error 4-0-4 - 1st Prize Winner, GDG CodeRush ITU Game Jam (2026)" />
+            <div class="game-tile-label">Error 4-0-4</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_pixelup.webp" alt="Pixel Up game project" data-caption="Pixel Up - 2D Pixel Art Game Project" />
+            <div class="game-tile-label">Pixel Up</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_astro.webp" alt="Astro-Dream game project" data-caption="Astro-Dream - 3D Game Project" />
+            <div class="game-tile-label">Astro-Dream</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_findmeal.webp" alt="Find Meal game project" data-caption="Find Meal - 2D Game Project" />
+            <div class="game-tile-label">Find Meal</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_maze.webp" alt="Minimalist 2D puzzle game" data-caption="Minimalist 2D Puzzle Mechanics Prototype" />
+            <div class="game-tile-label">2D Puzzle Prototype</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_hockey.webp" alt="Arcade paddle game" data-caption="2D Arcade Table Game Prototype" />
+            <div class="game-tile-label">Arcade Table Game</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_dsa.webp" alt="DSA Playlist Project" data-caption="DSA Playlist Project" />
+            <div class="game-tile-label">DSA Playlist Project</div>
+          </div>
+
+          <div class="game-tile">
+            <img class="tile-img zoomable" src="./images/game_charades.webp" alt="Charades game project" data-caption="Charades - Party Game Project" />
+            <div class="game-tile-label">Charades</div>
+          </div>
+
+          <div class="game-tile">
+            <span class="tile-ongoing-badge">Ongoing</span>
+            <img class="tile-img zoomable" src="./images/game_tilasmi.webp" alt="Tilasmi - 3D Retro Fantasy Adventure Game" data-caption="Tilasmi - A 4:00 AM Retro Fantasy Adventure Game (In Development)" />
+            <div class="game-tile-label">Tilasmi</div>
+          </div>
+
+          <div class="game-tile game-tile-title-card orange">
+            <span>Game<br />Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:52px;">
+      <div class="game-bento">
+        <!-- Left column -->
+        <div class="bento-col">
+          <article class="bento-card">
+            <h2 class="bento-title">Internship – Game Storm Studios<br />June – August 2025</h2>
+            <div class="bento-subtitle">Game Development Intern</div>
+            <p class="bento-text">
+              Gained hands-on industry experience by transitioning conceptual mechanics into optimized, playable systems.
+            </p>
+            <ul class="bento-list">
+              <li>Engineered and refined both 2D and 3D gameplay systems within a professional studio production pipeline.</li>
+              <li>Focused heavily on rapid prototyping to test, iterate, and validate core gameplay loops quickly before full asset production.</li>
+              <li>Collaborated on system optimization, ensuring physics and asset management met strict studio performance standards.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Center column -->
+        <div class="bento-col">
+          <article class="bento-card">
+            <h2 class="bento-title">Award-Winning Project: Error 404</h2>
+            <p class="bento-text">
+              <strong>First Prize Winner - GDG CodeRush ITU Game Jam (2026)</strong> Error 404 is a psychological horror game that pushes technical boundaries and atmospheric storytelling, developed from scratch under severe time constraints.
+            </p>
+            <ul class="bento-list">
+              <li><strong>Hybrid 2D-in-3D Architecture:</strong> Engineered a highly distinct visual and mechanical system seamlessly blending 2D sprites within a fully navigable 3D world. This required advanced handling of rendering pipelines, perspective constraints, and 3D colliders interacting with 2D elements.</li>
+              <li><strong>Game Jam Excellence:</strong> Showcased the ability to conceptualize, prototype, optimize, and polish a fully functional game under intense pressure, ultimately securing the first-place prize over traditional submissions.</li>
+              <li><strong>Mechanics &amp; Polish:</strong> Balanced complex physics, custom mechanics, and atmospheric tuning to create an unsettling, seamless player experience that demonstrated both engineering rigor and creative direction.</li>
+            </ul>
+          </article>
+
+          <article class="bento-card">
+            <h2 class="bento-title">Advanced Unity Architecture &amp; Optimization</h2>
+            <p class="bento-text">
+              Technical game mechanics focus: deep technical proficiency in pushing the Unity engine to its limits to ensure flawless gameplay execution and performance.
+            </p>
+            <ul class="bento-list">
+              <li><strong>Physics &amp; Collisions:</strong> Expertise in configuring complex physics matrixes and fine-tuning 2D/3D collider interactions to ensure smooth, bug-free player movement.</li>
+              <li><strong>Memory &amp; Asset Management:</strong> Strong focus on optimizing heavy assets and scripts to maintain high frame rates and performance without sacrificing visual fidelity.</li>
+              <li><strong>Game Loop Balancing:</strong> Skilled in custom mechanic scripting and rigorously balancing core gameplay loops to maximize player retention, engagement, and overall "game feel."</li>
+            </ul>
+          </article>
+
+          <article class="bento-card">
+            <h2 class="bento-title">Asset Pipeline &amp; Integration</h2>
+            <p class="bento-text">
+              Experienced in managing asset pipelines, seamlessly importing and configuring 2D sprites and 3D models into Unity to maintain visual consistency and performance across hybrid environments.
+            </p>
+          </article>
+        </div>
+
+        <!-- Right column -->
+        <div class="bento-col">
+          <article class="bento-card">
+            <h2 class="bento-title">Professional Profile</h2>
+            <p class="bento-text">
+              A technically driven game developer and ITU Computer Engineering student specializing in Unity, rapid prototyping, and merging creative design with robust mechanics.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h2 class="bento-title">Core Skills</h2>
+            <p class="bento-text">
+              <strong>Engines:</strong> Unity (2D &amp; 3D).<br />
+              <strong>Languages:</strong> C#, Python.<br />
+              <strong>Expertise:</strong> Physics optimization, hybrid dimensions, asset management, and custom mechanic scripting.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h2 class="bento-title">Competitive Gaming Leadership</h2>
+            <p class="bento-text">
+              <strong>FIFA Head - ITU Sports Fest:</strong> Demonstrated a deep understanding of gaming culture, esports event management, and tournament organization by leading the inter-campus gaming competition.
+            </p>
+          </article>
+
+          <article class="bento-card">
+            <h2 class="bento-title">Professional Profile</h2>
+            <p class="bento-text">
+              <strong>Video Editor:</strong> Experienced freelance video editor, providing a strong foundation for game trailer production, pacing, and in-game cinematic composition.
+            </p>
+          </article>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: EMBEDDED & HARDWARE ==================== -->
+  <section id="view-embedded" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+      </div>
+
+      <h1 class="emb-hero-title">My Projects</h1>
+
+      <div class="emb-index" aria-label="Jump to embedded project">
+        <button class="emb-index-btn" data-scroll="emb-p8">01. HIVE – Autonomous Surveillance Rover (Ongoing)</button>
+        <button class="emb-index-btn" data-scroll="emb-p7">02. 5-Stage Pipelined RISC-V Processor</button>
+        <button class="emb-index-btn" data-scroll="emb-p2">03. 2D Systolic Array Accelerator (FPGA)</button>
+        <button class="emb-index-btn" data-scroll="emb-p9">04. Capacitive Wireless Power Transfer (CWPT)</button>
+        <button class="emb-index-btn" data-scroll="emb-p1">05. Environmental Monitoring &amp; Warning System</button>
+        <button class="emb-index-btn" data-scroll="emb-p6">06. Arduino Line Following &amp; Obstacle Robot</button>
+        <button class="emb-index-btn" data-scroll="emb-p5">07. Op Amp Tester – Multisim</button>
+        <button class="emb-index-btn" data-scroll="emb-p4">08. Traffic Light Control System</button>
+        <button class="emb-index-btn" data-scroll="emb-p3">09. Transformerless 220VAC to 12VDC Power Supply</button>
+      </div>
+
+      <div class="emb-summary-box">
+        <h3>Core Engineering Experience Summary</h3>
+        <ul>
+          <li><strong>Hardware &amp; Architecture:</strong> Designed and synthesized complex digital/analog circuits, including a 220V power supply, a 2D systolic array accelerator, and a custom 5-stage pipelined RISC-V processor on FPGA.</li>
+          <li><strong>Embedded Systems:</strong> Engineered physical robotics and control systems by programming STM32 and Arduino microcontrollers for real-time sensor integration, strict timing loops, and serial communication.</li>
+          <li><strong>Technical Stack:</strong> Highly proficient in C/C++ for firmware and Verilog HDL for hardware description, with extensive simulation and testing experience using Proteus, Multisim, and Vivado.</li>
+        </ul>
+      </div>
+
+      <h2 class="emb-projects-heading">Projects</h2>
+
+      <article class="emb-project" id="emb-p8">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">1. HIVE – Autonomous Campus Surveillance &amp; Assistance Rover</h3>
+          <span class="status-badge"><span class="dot"></span> Ongoing Project</span>
+        </div>
+        <div class="emb-gallery cols-1">
+          <img class="zoomable" src="./images/emb_8_hive.webp" alt="HIVE Autonomous Campus Surveillance and Assistance Rover" data-caption="HIVE - Armored Four-Wheel Autonomous Campus Surveillance &amp; Assistance Rover (Ongoing)" />
+        </div>
+        <ul class="emb-bullets-list">
+          <li><strong>Hybrid Hardware Architecture:</strong> Engineered an armored four-wheel autonomous rover on a TETRIX aluminum structural chassis powered by a Raspberry Pi 5 (8GB), ESP32-S3, and XIAO ESP32-S3 Sense.</li>
+          <li><strong>Perception &amp; Sensing:</strong> Integrated an LD06 360-degree LiDAR for mapping and obstacle avoidance alongside a dual-lens elevated camera mast and motorized pan/tilt camera system.</li>
+          <li><strong>Custom Mechanical Design:</strong> Modeled and fabricated modular FDM 3D-printed body panels and mounting adapters using parametric CAD (FreeCAD/STL) with integrated cyan LED status lighting.</li>
+        </ul>
+      </article>
+
+      <article class="emb-project" id="emb-p7">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">2. 5-Stage Pipelined RISC-V Processor Using Verilog HDL</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/5-Stage-RISCV-Pipelined-Core" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-1 contain">
+          <img class="zoomable" src="./images/emb_7_riscv.webp" alt="Vivado RTL schematic of 5-stage pipelined RISC-V processor" data-caption="Vivado RTL schematic of the 5-Stage Pipelined RISC-V Processor" />
+        </div>
+        <p class="emb-desc">
+          The Design, Simulation &amp; Testing of a 5-Stage Pipelined RISC-V Processor project involves building a functional custom processor using Verilog HDL. It implements a complete 5-stage pipeline - Instruction Fetch, Decode, Execute, Memory Access, and Write Back - capable of executing arithmetic, logical, load/store, and branch instructions. To maintain execution accuracy and optimize throughput, the design successfully integrates robust hazard management, utilizing a Forwarding Unit to resolve data dependencies and a Hazard Detection Unit to enforce pipeline stalls during load-use conflicts.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p2">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">3. 2D Systolic Array Accelerator</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/SystolicArray-Matrix-Accelerator" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-1">
+          <img class="zoomable" src="./images/emb_2_fpga.webp" alt="Nexys4 FPGA board running 2D Systolic Array Accelerator" data-caption="2D Systolic Array Accelerator synthesized and validated on a Nexys4 FPGA board" />
+        </div>
+        <p class="emb-desc">
+          The 2D Systolic Array Accelerator project implements a highly configurable hardware system optimized for matrix-matrix multiplication and 2D convolution operations. It features runtime adjustable array dimensions ranging from 3&times;3 to 5&times;5 and supports both weight stationary and output stationary dataflow architectures. The design handles signed 16-bit arithmetic to accommodate neural network workloads and achieves a high throughput of 25 MACs per cycle at 250 MHz. The system is integrated with multiple I/O paths, including ROM/RAM file handling, a full duplex UART serial interface, and a RISC-V PicoRV32 CPU via a memory mapped interface. Finally, the complete hardware architecture was successfully synthesized and validated on a Nexys4 FPGA board.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p9">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">4. Capacitive Wireless Power Transfer (CWPT) Optimization (CEP)</h3>
+        </div>
+        <div class="emb-gallery cols-1">
+          <img class="zoomable" src="./images/emb_9_cwpt.webp" alt="Capacitive Wireless Power Transfer experimental bench and simulation" data-caption="Capacitive Wireless Power Transfer (CWPT) Coupler Bench &amp; Conformal Mapping Analysis" />
+        </div>
+        <ul class="emb-bullets-list">
+          <li><strong>Electromagnetic Modeling:</strong> Applied Schwarz-Christoffel conformal mapping and complex variable transforms to optimize mutual capacitance in CWPT coupler geometries.</li>
+          <li><strong>Simulation &amp; Breakdown Analysis:</strong> Built Python simulation scripts (NumPy, SciPy, Matplotlib) to evaluate electric field edge stress using Paschen's Law and analyze frequency-capacitance power transfer trade-offs.</li>
+        </ul>
+      </article>
+
+      <article class="emb-project" id="emb-p1">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">5. Environmental Monitoring and Warning System</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/EMWS" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-3">
+          <img class="zoomable" src="./images/emb_1_oled.webp" alt="SSD1306 OLED readout" data-caption="SSD1306 OLED live sensor readout" />
+          <img class="zoomable" src="./images/emb_1_sensors.webp" alt="MQ135 and DHT11 sensors" data-caption="MQ135 air quality and DHT11 temperature/humidity sensors" />
+          <img class="zoomable" src="./images/emb_1_board.webp" alt="STM32F407VG board and HC-SR04" data-caption="STM32F407VG microcontroller with HC-SR04 proximity sensor" />
+        </div>
+        <p class="emb-desc">
+          This project is an Environmental Monitoring and Warning System developed using the STM32F407VG microcontroller. It uses a combination of sensors specifically the DHT11, MQ135, and HC-SR04 to continuously track real-time temperature, humidity, air quality, and object proximity. The processed sensor data is displayed continuously on an SSD1306 OLED screen for easy user monitoring. If any of these monitored environmental conditions exceed predetermined safe thresholds, the system automatically triggers visual LED and audio buzzer warnings. Ultimately, its dual monitoring and alert functionalities make it highly applicable for industrial environments, laboratory safety, or indoor air quality management.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p6">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">6. Arduino Line Following and Obstacle Avoiding Robot</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/Dual-Mode-Arduino-Robot" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-1">
+          <img class="zoomable" src="./images/emb_6_robot.webp" alt="Arduino dual-mode line following and obstacle avoiding robot car" data-caption="Dual-mode Arduino Line Following and Obstacle Avoiding Robot" />
+        </div>
+        <p class="emb-desc">
+          For the Arduino Line Following and Obstacle Avoiding Robot project, I built and programmed a dual mode robot car capable of seamlessly switching between line following and obstacle avoidance functions using a push-button control system. My responsibilities spanned the physical assembly, electrical wiring, and logical programming within the Arduino IDE, alongside leading comprehensive performance testing and project documentation. Furthermore, I expanded my practical hardware engineering experience by successfully building and programming robotics systems utilizing Tetrix and LEGO platforms.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p5">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">7. Op Amp Tester – Multisim</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/OpAmp-Hardware-Tester" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-3">
+          <img class="zoomable" src="./images/emb_5_multisim.webp" alt="Op Amp Tester Multisim schematic" data-caption="LM741 Op Amp Tester Multisim circuit simulation" />
+          <img class="zoomable" src="./images/emb_5_leds.webp" alt="PCB 3D LED diagnostic layout" data-caption="Green/Red LED diagnostic indicator board layout" />
+          <img class="zoomable" src="./images/emb_5_proto.webp" alt="Physical Op Amp Tester breadboard prototype" data-caption="Physical hardware prototype of the LM741 Op Amp Tester" />
+        </div>
+        <p class="emb-desc">
+          The Op Amp Tester project involves designing a diagnostic circuit to quickly assess the operational health of LM741 operational amplifiers without relying on complex measurement equipment. The system operates on a +12V DC supply and uses a network of NAND gates and resistors to process and amplify input signals. It provides immediate visual feedback to the user, illuminating a green LED for functional components and a red LED when output deviations or faults are detected. The final design was comprehensively validated through Multisim software simulations and successfully deployed as a physical hardware prototype.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p4">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">8. Simulate a Traffic Light Controller for an Intersection</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/Digital-Traffic-Light-Controller" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-1 contain">
+          <img class="zoomable" src="./images/emb_4_traffic.webp" alt="JK Flip-Flop Traffic Light Controller schematic" data-caption="Digital Traffic Light Controller schematic using JK Flip-Flops" />
+        </div>
+        <p class="emb-desc">
+          The Traffic Light Control System Using JK Flip-Flops project involves designing a digital controller for an intersection that dynamically manages traffic based on vehicle detection and precise timing. The system eliminates the need for analog components like 555 timers by utilizing counters built with JK flip-flops to enforce strict 25-second green and 4-second yellow light durations. Additionally, logic gates process these counter outputs to execute seamless signal transitions, while flip-flops securely store the active state of the traffic lights. Ultimately, this design optimizes traffic flow by prioritizing the main street's green light until a vehicle triggers the side street's sensor.
+        </p>
+      </article>
+
+      <article class="emb-project" id="emb-p3">
+        <div class="emb-project-header">
+          <h3 class="emb-project-title">9. Transformerless 220VAC to 12VDC Power Supply</h3>
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/Transformerless-Power-Supply-12V" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <div class="emb-gallery cols-3">
+          <img class="zoomable" src="./images/emb_3_sim.webp" alt="Power supply simulation schematic" data-caption="Transformerless 220VAC to 12VDC Power Supply simulation" />
+          <img class="zoomable" src="./images/emb_3_breadboard.webp" alt="Breadboard prototype" data-caption="Breadboard circuit validation" />
+          <img class="zoomable" src="./images/emb_3_pcb.webp" alt="Soldered veroboard prototype" data-caption="Physical soldered board prototype" />
+        </div>
+        <p class="emb-desc">
+          The Transformerless 220VAC to 12VDC Power Supply project creates a safe, efficient circuit to convert 220Vrms AC mains to a stable 12V DC without a transformer. It utilizes a 1N4007 diode bridge rectifier to convert AC to pulsating DC, followed by capacitors that smooth the output and reduce electrical noise. Finally, a 1N4742A Zener diode precisely regulates the voltage to 12V, a design successfully validated through software simulations and physical board testing.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: APP & SOFTWARE ==================== -->
+  <section id="view-app-software" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+      </div>
+
+      <div class="app-eyebrow">App, Web, E-Commerce &amp; Cloud</div>
+      <div class="app-jump-bar" aria-label="All App, Web &amp; Cloud projects">
+        <button class="app-jump-btn" data-scroll="cloud-project-a">01. AWS Multi-AZ Scalable Web App</button>
+        <button class="app-jump-btn" data-scroll="cloud-project-b">02. AWS Streaming &amp; Big Data ETL</button>
+        <button class="app-jump-btn" data-scroll="app-peetsuh">03. Peetsuh - Pizza &amp; NLP Chatbot</button>
+        <button class="app-jump-btn" data-scroll="app-nomnom">04. NomNom - Food Delivery App</button>
+        <button class="app-jump-btn" data-scroll="app-dayzii">05. Dayzii (dayzii.me) Store</button>
+        <button class="app-jump-btn" data-scroll="app-dtmf">06. Audio Denoising &amp; DTMF</button>
+        <button class="app-jump-btn" data-scroll="app-wasilah">07. Wasilah - Welfare Ecosystem</button>
+      </div>
+
+      <!-- CLOUD & DEVOPS (AWS) SUBSECTION -->
+      <div class="app-section-banner" id="cloud-devops-section">
+        <h2>Cloud &amp; DevOps (AWS)</h2>
+        <span>VPC &middot; Auto Scaling &middot; RDS &middot; Kinesis &middot; Glue &middot; Step Functions</span>
+      </div>
+
+      <!-- Cloud Project A -->
+      <article class="app-project" id="cloud-project-a">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">AWS VPC</span>
+            <span class="app-tech-pill">ALB &amp; Auto Scaling</span>
+            <span class="app-tech-pill">RDS MySQL</span>
+            <span class="app-tech-pill">Secrets Manager</span>
+            <span class="app-tech-pill">Cloud9</span>
+          </div>
+          <h2 class="app-project-title">Project A: Highly Available, Scalable Web Application (AWS)</h2>
+          <p class="app-project-subtitle">Multi-AZ Production VPC Architecture &amp; Load-Tested Auto Scaling</p>
+        </div>
+
+        <div class="cloud-diagram-wrap">
+          <img class="zoomable" src="./images/cloud_project_a.webp" alt="AWS Multi-AZ VPC, ALB, EC2 Auto Scaling, RDS MySQL and Secrets Manager architecture diagram" data-caption="Project A - AWS Multi-AZ VPC Architecture (us-east-1a &amp; us-east-1b, ALB, EC2 ASG, RDS MySQL, Secrets Manager)" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Multi-AZ VPC Architecture:</strong> Designed a custom VPC (10.0.0.0/24 in us-east-1) spanning two Availability Zones (us-east-1a and us-east-1b) with isolated public and private subnets and an Internet Gateway.</li>
+            <li><strong>Load Balancing &amp; Auto Scaling:</strong> Deployed an Application Load Balancer (ALB) with HTTP health checks (GET /, 30s interval) routing traffic to an EC2 Auto Scaling Group (min 2, max 4 t2.micro instances) configured with a custom Launch Template and 50% average CPU target-tracking policy.</li>
+            <li><strong>Isolated Database Tier:</strong> Provisioned an Amazon RDS MySQL (db.t4g.micro) instance inside private subnets with public access disabled and backed by a multi-AZ RDS subnet group.</li>
+            <li><strong>Security &amp; Secrets Management:</strong> Eliminated hardcoded credentials using AWS Secrets Manager accessed via IAM instance profiles, and enforced strict least-privilege Security Group chaining (Public &rarr; ALB on Port 80 &rarr; App EC2 on Port 80 &rarr; RDS on Port 3306).</li>
+            <li><strong>Load Testing &amp; Validation:</strong> Verified failover, auto-scaling triggers, and database connectivity through automated load testing from an AWS Cloud9 environment.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Cloud Project B -->
+      <article class="app-project" id="cloud-project-b">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">Amazon Kinesis</span>
+            <span class="app-tech-pill">Data Firehose &amp; S3</span>
+            <span class="app-tech-pill">AWS Glue &amp; Lambda</span>
+            <span class="app-tech-pill">Step Functions</span>
+            <span class="app-tech-pill">CloudWatch</span>
+          </div>
+          <h2 class="app-project-title">Project B: Real-Time Streaming &amp; Big Data ETL Pipeline (AWS)</h2>
+          <p class="app-project-subtitle">Serverless Event Ingestion, Automated Orchestration &amp; Data Quality Monitoring</p>
+        </div>
+
+        <div class="cloud-diagram-wrap">
+          <img class="zoomable" src="./images/cloud_project_b.webp" alt="AWS CloudWatch real-time streaming and ETL data quality dashboard" data-caption="Project B - Centralized Amazon CloudWatch Dashboard for Live Event Streams, Reconciliation &amp; Data Quality" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Real-Time Ingestion:</strong> Built an end-to-end streaming pipeline using Amazon Kinesis Data Streams and Amazon Data Firehose to capture, buffer, and land live event data into Amazon S3.</li>
+            <li><strong>Automated ETL &amp; Orchestration:</strong> Engineered serverless data transformations with AWS Glue and AWS Lambda, orchestrated via AWS Step Functions and triggered automatically through Amazon EventBridge.</li>
+            <li><strong>Monitoring &amp; Data Quality:</strong> Implemented automated warehouse data quality checks and a centralized Amazon CloudWatch dashboard to track pipeline throughput, latency, and error metrics.</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="app-section-banner" id="apps-web-section">
+        <h2>Full-Stack Apps, Web &amp; E-Commerce</h2>
+        <span>Next.js &middot; Flutter &middot; DSP &middot; SQL Server &middot; Production Storefronts</span>
+      </div>
+
+      <!-- Peetsuh -->
+      <article class="app-project" id="app-peetsuh">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">Next.js 15</span>
+            <span class="app-tech-pill">React</span>
+            <span class="app-tech-pill">TypeScript</span>
+            <span class="app-tech-pill">SQLite</span>
+            <span class="app-tech-pill">Local NLP</span>
+          </div>
+          <h2 class="app-project-title">Project: Peetsuh</h2>
+          <p class="app-project-subtitle">A Full-Stack Pizza Ordering Platform with a Custom NLP Chatbot</p>
+        </div>
+
+        <div class="peetsuh-screens">
+          <img class="zoomable" src="./images/app_peetsuh_1.webp" alt="Peetsuh storefront hero" data-caption="Peetsuh - Storefront Landing Page" />
+          <img class="zoomable" src="./images/app_peetsuh_3.webp" alt="Peetsuh pizza menu grid" data-caption="Peetsuh - Interactive Pizza Menu" />
+          <img class="zoomable" src="./images/app_peetsuh_5.webp" alt="Peetsuh live order tracker" data-caption="Peetsuh - Real-Time Order Tracking" />
+        </div>
+        <div class="peetsuh-screens-bottom">
+          <img class="zoomable" src="./images/app_peetsuh_2.webp" alt="Peetsuh custom NLP chatbot ordering" data-caption="Peetsuh - Conversational Local NLP Ordering Chatbot" />
+          <img class="zoomable" src="./images/app_peetsuh_4.webp" alt="Peetsuh admin orders dashboard" data-caption="Peetsuh - Admin Orders &amp; Bookings Dashboard" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Project:</strong> Production-ready pizza restaurant e-commerce platform with online ordering, AI-style chatbot, live tracking, and admin dashboard.</li>
+            <li><strong>Frontend/Backend:</strong> Next.js 15, React, TypeScript.</li>
+            <li><strong>Database:</strong> SQLite (better-sqlite3) for high-speed local performance.</li>
+            <li><strong>State Management:</strong> Zustand for cart and UI state.</li>
+            <li><strong>Styling:</strong> Responsive custom vanilla CSS.</li>
+            <li><strong>Authentication:</strong> JWT with bcrypt password hashing.</li>
+            <li><strong>Deployment:</strong> Railway serverless hosting.</li>
+            <li><strong>Dual Ordering:</strong> Order via website or conversational chatbot.</li>
+            <li><strong>Custom Chatbot:</strong> Local NLP using Levenshtein distance &amp; fuzzy matching (no external AI APIs).</li>
+            <li><strong>Order Tracking:</strong> Real-time status updates using a unique tracking ID.</li>
+            <li><strong>Admin Dashboard:</strong> Manage orders, bookings, and order statuses securely.</li>
+            <li><strong>Performance:</strong> Optimized with WebP images, lazy loading, and fast loading on slow networks.</li>
+            <li><strong>Security &amp; UX:</strong> Persistent sessions, cart saving, and built-in rate limiting.</li>
+          </ul>
+          <div class="app-footer-action">
+            <a class="icon-action-btn" href="https://github.com/muneebjvd/peetsuh" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View Peetsuh on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- NomNom -->
+      <article class="app-project" id="app-nomnom">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">Flutter</span>
+            <span class="app-tech-pill">Riverpod</span>
+            <span class="app-tech-pill">GoRouter</span>
+            <span class="app-tech-pill">Google Maps</span>
+          </div>
+          <h2 class="app-project-title">Project: NomNom</h2>
+          <p class="app-project-subtitle">Full-Stack Food Delivery &amp; Discovery Platform</p>
+        </div>
+
+        <div class="nomnom-screens">
+          <img class="zoomable" src="./images/app_nomnom_1.webp" alt="NomNom splash screen" data-caption="NomNom - Splash Screen" />
+          <img class="zoomable" src="./images/app_nomnom_2.webp" alt="NomNom AI Search screen" data-caption="NomNom - AI Search &amp; Dish Discovery" />
+          <img class="zoomable" src="./images/app_nomnom_3.webp" alt="NomNom vertical dish video feed" data-caption="NomNom - Immersive Vertical Dish Feed" />
+          <img class="zoomable" src="./images/app_nomnom_4.webp" alt="NomNom Checkout screen" data-caption="NomNom - Localized Checkout &amp; PKR Payment Flow" />
+          <img class="zoomable" src="./images/app_nomnom_5.webp" alt="NomNom restaurant owner dashboard" data-caption="NomNom - Restaurant Owner Analytics &amp; Live Orders Dashboard" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Immersive Content-Driven Discovery:</strong> Engineered a TikTok-style vertical video feed featuring immersive dish previews, double-tap likes, and haptic feedback to maximize user engagement over static menus.</li>
+            <li><strong>Dual-Role Architecture:</strong> Developed a secure, role-based ecosystem utilizing GoRouter to deliver distinct, tailored interfaces - an intuitive marketplace for customers and a full administrative CRUD/analytics dashboard for restaurant owners.</li>
+            <li><strong>Real-Time Logistics Simulation:</strong> Integrated Google Maps to power live courier tracking and a precise pin-drop address management system customized for local geographical coordinates.</li>
+            <li><strong>Robust State &amp; Data Persistence:</strong> Architected scalable state management using Riverpod and ensured seamless session and cart data persistence across app restarts via shared_preferences.</li>
+            <li><strong>Localization &amp; Checkout Flow:</strong> Optimized complete checkout mechanics supporting multi-item carts, promo codes, mock Stripe integrations, and localized currency (PKR) formatting.</li>
+          </ul>
+          <div class="app-footer-action">
+            <a class="icon-action-btn" href="https://github.com/muneebjvd/NomNom-Food-App" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View NomNom on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dayzii -->
+      <article class="app-project" id="app-dayzii">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">E-Commerce</span>
+            <span class="app-tech-pill">Live Storefront</span>
+            <span class="app-tech-pill">Responsive UX</span>
+          </div>
+          <h2 class="app-project-title">Dayzii (dayzii.me)</h2>
+          <p class="app-project-subtitle">E-Commerce Beauty Store</p>
+        </div>
+
+        <div class="app-two-col">
+          <img class="zoomable" src="./images/app_dayzii_1.webp" alt="Dayzii online beauty store homepage" data-caption="Dayzii (dayzii.me) - Live Beauty &amp; Cosmetics Storefront" />
+          <img class="zoomable" src="./images/app_dayzii_2.webp" alt="Dayzii product detail page" data-caption="Dayzii - Product Discovery &amp; Detail Experience" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Live Storefront:</strong> Designed and launched an online beauty and cosmetics e-commerce store focused on clean product discovery, mobile responsiveness, and a frictionless checkout flow.</li>
+            <li><strong>Catalog &amp; Store Management:</strong> Structured product collections, variant management, and order workflows to support scalable inventory and customer fulfillment.</li>
+            <li><strong>Performance &amp; UX:</strong> Optimized page load speeds, visual merchandising, and navigation to maximize user retention and conversion across desktop and mobile devices.</li>
+          </ul>
+          <div class="app-footer-action">
+            <a class="icon-action-btn" href="https://dayzii.me" target="_blank" rel="noopener noreferrer">
+              Visit dayzii.me &nearr;
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Audio Denoising & DTMF Decoder -->
+      <article class="app-project" id="app-dtmf">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">DSP</span>
+            <span class="app-tech-pill">81-Tap FIR &amp; Goertzel</span>
+            <span class="app-tech-pill">MMSE-LSA</span>
+            <span class="app-tech-pill">Interactive Web Dashboard</span>
+          </div>
+          <h2 class="app-project-title">Audio Denoising &amp; DTMF Decoder</h2>
+          <p class="app-project-subtitle">Real-Time Signal Processing &amp; Interactive Web Dashboard</p>
+        </div>
+
+        <div class="app-two-col">
+          <img class="zoomable" src="./images/app_dtmf_1.webp" alt="DTMF Decoder with Nokia 3310 keypad and 81-Tap FIR Spectrum Analyzer" data-caption="DTMF Decoder - Interactive Nokia 3310 Keypad &amp; 81-Tap FIR Goertzel Spectrum Analyzer" />
+          <img class="zoomable" src="./images/app_dtmf_2.webp" alt="Speech Enhancement Two-Pass MMSE-LSA waveform dashboard" data-caption="Speech Enhancement - Two-Pass Ephraim-Malah MMSE-LSA Denoising Dashboard (+8.22 dB SNR Gain)" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li><strong>Signal Processing Engine:</strong> Developed digital signal processing (DSP) algorithms for speech enhancement, noise reduction, and dual-tone multi-frequency (DTMF) keypad signal decoding with energy-based frequency analysis.</li>
+            <li><strong>Interactive Web Interface:</strong> Built a minimalist monochrome web dashboard featuring a pressable, animated Nokia 3310 keypad that generates and decodes real-time DTMF tones directly in the browser.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Wasilah -->
+      <article class="app-project" id="app-wasilah">
+        <div class="app-project-head">
+          <div class="app-tech-pills">
+            <span class="app-tech-pill">SQL Server</span>
+            <span class="app-tech-pill">Python</span>
+            <span class="app-tech-pill">Full-Stack Web</span>
+          </div>
+          <h2 class="app-project-title">Project: Wasilah</h2>
+          <p class="app-project-subtitle">A Double-Blind Guarantor Verified Welfare Ecosystem</p>
+        </div>
+
+        <div class="wasilah-screens">
+          <img class="zoomable" src="./images/app_wasilah_1.webp" alt="Wasilah authentication portal" data-caption="Wasilah - Welfare Trust Portal Login" />
+          <img class="zoomable" src="./images/app_wasilah_2.webp" alt="Wasilah user distribution analytics dashboard" data-caption="Wasilah - User Distribution &amp; Audit Logs Dashboard" />
+        </div>
+
+        <div class="app-bullets-wrap">
+          <ul class="app-bullets">
+            <li>Developed a secure digital welfare ecosystem designed to protect beneficiary dignity through an anonymous donation mechanism and financial transparency.</li>
+            <li>Introduced a reverse job market that connects donors with skilled beneficiaries to promote sustainable income rather than traditional charity.</li>
+            <li>Implemented a purpose-based smart voucher system with QR code redemption, secured by a community guarantor verification model to prevent misuse of funds.</li>
+            <li>Architected a fully normalized relational database using SQL Server with stored procedures and triggers, integrated with a Python backend.</li>
+          </ul>
+          <div class="app-footer-action">
+            <a class="icon-action-btn" href="https://github.com/muneebjvd/Wasilah-Digitizing-Dignity" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View Wasilah on GitHub
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 5: AI/ML HUB ==================== -->
+  <section id="view-ai-ml" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+      </div>
+
+      <div class="aiml-diagram">
+        <div class="aiml-tier">
+          <span class="aiml-tier-kicker">01 &middot; Discipline</span>
+          <h1 class="aiml-node-lg">Artificial Intelligence (AI)</h1>
+        </div>
+
+        <div class="tree-connector" aria-hidden="true">
+          <svg width="24" height="44" viewBox="0 0 24 44" fill="none">
+            <line x1="12" y1="0" x2="12" y2="36" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <line class="tree-flow" x1="12" y1="0" x2="12" y2="36" stroke="#F2C94C" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="39" r="3.5" fill="#F2C94C" />
+          </svg>
+        </div>
+
+        <div class="aiml-tier tier-ml">
+          <span class="aiml-tier-kicker">02 &middot; Subset</span>
+          <div class="aiml-node-md">Machine Learning (ML)</div>
+        </div>
+
+        <div class="tree-connector" aria-hidden="true">
+          <svg width="24" height="44" viewBox="0 0 24 44" fill="none">
+            <line x1="12" y1="0" x2="12" y2="36" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+            <line class="tree-flow" x1="12" y1="0" x2="12" y2="36" stroke="#E89B49" stroke-width="2" stroke-linecap="round" />
+            <circle cx="12" cy="39" r="3.5" fill="#E89B49" />
+          </svg>
+        </div>
+
+        <div class="aiml-tier tier-dl">
+          <span class="aiml-tier-kicker">03 &middot; Neural Architectures</span>
+          <div class="aiml-node-sm">Deep Learning (DL)</div>
+        </div>
+
+        <!-- Symmetrical curved fork connecting DL to both subfields -->
+        <div class="tree-fork-wrap" aria-hidden="true">
+          <svg viewBox="0 0 720 58" preserveAspectRatio="none" fill="none">
+            <path d="M360 0 L360 18 C360 32 180 22 180 48 L180 54" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+            <path class="tree-flow" d="M360 0 L360 18 C360 32 180 22 180 48 L180 54" stroke="#0D9B85" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M360 0 L360 18 C360 32 540 22 540 48 L540 54" stroke="rgba(255,255,255,0.18)" stroke-width="2" />
+            <path class="tree-flow" d="M360 0 L360 18 C360 32 540 22 540 48 L540 54" stroke="#C442B1" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="180" cy="54" r="4" fill="#0D9B85" />
+            <circle cx="540" cy="54" r="4" fill="#C442B1" />
+          </svg>
+        </div>
+
+        <div class="aiml-branches">
+          <div class="aiml-branch branch-cv">
+            <button class="aiml-pill cv" data-route="ai-cv">Computer Vision</button>
+            <ul class="aiml-project-list">
+              <li>
+                <button class="aiml-project-link" data-route="ai-cv" data-target="cv-uniable">
+                  <span>1. UniAble AI: Sign Language to Speech Translator</span>
+                </button>
+              </li>
+              <li>
+                <button class="aiml-project-link" data-route="ai-cv" data-target="cv-procircuit">
+                  <span>2. ML-Based Hand Gesture Game</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="aiml-branch branch-nlp">
+            <button class="aiml-pill nlp" data-route="ai-nlp">NLP, Generative AI, LLMs &amp; RAG</button>
+            <ul class="aiml-project-list">
+              <li>
+                <button class="aiml-project-link" data-route="ai-nlp" data-target="nlp-cortex">
+                  <span>1. Cortex Ledger: RAG Knowledge Platform</span>
+                </button>
+              </li>
+              <li>
+                <button class="aiml-project-link" data-route="ai-nlp" data-target="nlp-parse">
+                  <span>2. Parse: Ai Cv Screening</span>
+                </button>
+              </li>
+              <li>
+                <button class="aiml-project-link" data-route="ai-nlp" data-target="nlp-pdfmind">
+                  <span>3. PDFMind AI: Full-Stack PDF Chat &amp; Toolkit</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="aiml-hint">Click a field or project to explore its architecture &amp; demos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 7: COMPUTER VISION ==================== -->
+  <section id="view-ai-cv" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="ai-ml">&larr; AI/ML Hub</button>
+        <div class="ai-sub-tabs">
+          <button class="ai-sub-tab active" data-route="ai-cv">Computer Vision</button>
+          <button class="ai-sub-tab" data-route="ai-nlp">NLP, GenAI, LLMs &amp; RAG</button>
+        </div>
+      </div>
+
+      <!-- UniAble AI -->
+      <article class="cv-project" id="cv-uniable">
+        <h1 class="cv-title">UniAble AI: Sign Language to Speech Translator</h1>
+        <div class="cv-action-center">
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/UniAble" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View UniAble on GitHub
+          </a>
+        </div>
+
+        <div class="cv-uniable-shot">
+          <img class="zoomable" src="./images/cv_uniable.webp" alt="UniAble AI Sign Language Translator desktop application" data-caption="UniAble AI - Real-time offline Sign Language to Speech Translator with live 3D skeletal tracking" />
+        </div>
+
+        <ul class="mono-bullets cv-theme">
+          <li><strong>Core Purpose:</strong> A real-time, fully offline Windows desktop application that translates sign language into text and spoken audio using a standard webcam.</li>
+          <li><strong>Key Features:</strong> Instant sign-to-text translation, automated Text-to-Speech (TTS) via pyttsx3, and a sleek, dark-mode UI with live 3D skeletal tracking.</li>
+          <li><strong>The Tech Stack - Computer Vision:</strong> Uses the latest MediaPipe Tasks API to extract 75 complex 3D skeletal landmarks per frame.</li>
+          <li><strong>Deep Learning:</strong> Powered by a Deep Bidirectional LSTM neural network (TensorFlow/Keras) to process 30-frame rolling windows, allowing it to understand time and motion rather than just static poses.</li>
+          <li><strong>High Performance:</strong> Achieved a 92.3% validation accuracy (up from 10%) by engineering a robust pipeline utilizing data normalization, synthetic augmentation, and dynamic training techniques like EarlyStopping.</li>
+          <li><strong>Deployment:</strong> Packaged as a highly optimized, native Windows executable. It bypasses web browsers entirely for zero network lag and launches instantly via a single desktop shortcut.</li>
+        </ul>
+      </article>
+
+      <!-- ML-Based Hand Gesture Game -->
+      <article class="cv-project" id="cv-procircuit">
+        <h2 class="cv-title">ML-Based Hand Gesture Game</h2>
+        <div class="cv-action-center">
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/ProCircuit" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View ProCircuit on GitHub
+          </a>
+        </div>
+
+        <div class="procircuit-grid">
+          <div class="procircuit-left">
+            <img class="zoomable" src="./images/cv_procircuit_1.webp" alt="ProCircuit acceleration gameplay" data-caption="ProCircuit - Hand gesture acceleration control via webcam" />
+            <img class="zoomable" src="./images/cv_procircuit_2.webp" alt="ProCircuit braking gameplay" data-caption="ProCircuit - Real-time braking and obstacle avoidance" />
+          </div>
+          <img class="zoomable" src="./images/cv_procircuit_3.webp" alt="ProCircuit boost speed 180 MPH" data-caption="ProCircuit - High-speed boost pads with live MediaPipe landmark overlay" />
+        </div>
+
+        <ul class="mono-bullets cv-theme">
+          <li><strong>AI-powered</strong> hand gesture controls using Google MediaPipe for controller-free racing through a webcam.</li>
+          <li><strong>Built with Next.js, TypeScript, and Tailwind CSS</strong> for a modern, scalable web application.</li>
+          <li><strong>High-performance 3D graphics</strong> powered by <strong>Three.js</strong> with React Three Fiber integration.</li>
+          <li><strong>Zustand state management</strong> enables fast cross-component communication without unnecessary React re-renders.</li>
+          <li><strong>Custom lightweight kinematic physics</strong> engine delivers smooth arcade driving without heavy physics libraries.</li>
+          <li><strong>Procedural Web Audio API</strong> generates realistic engine, braking, crash, and boost sounds in real time.</li>
+          <li><strong>Dynamic gameplay</strong> featuring boost pads, traffic cones, tire stacks, and concrete barrier obstacles.</li>
+          <li><strong>InstancedMesh rendering</strong> efficiently displays thousands of objects while maintaining excellent GPU performance.</li>
+          <li><strong>Mathematical collision detection</strong> replaces expensive physics calculations for faster, more predictable gameplay.</li>
+          <li><strong>Optimized rendering pipeline</strong> consistently delivers smooth cinematic gameplay at over 60 FPS in browsers.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 8: NLP, GENERATIVE AI, LLMs & RAG ==================== -->
+  <section id="view-ai-nlp" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="ai-ml">&larr; AI/ML Hub</button>
+        <div class="ai-sub-tabs">
+          <button class="ai-sub-tab" data-route="ai-cv">Computer Vision</button>
+          <button class="ai-sub-tab active" data-route="ai-nlp">NLP, GenAI, LLMs &amp; RAG</button>
+        </div>
+      </div>
+
+      <!-- Cortex Ledger -->
+      <article class="nlp-project" id="nlp-cortex">
+        <h1 class="nlp-title">Cortex Ledger: Privacy-First Offline RAG Knowledge Platform</h1>
+        <div class="cv-action-center">
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/cortex" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View Cortex Ledger on GitHub
+          </a>
+        </div>
+
+        <div class="cortex-grid">
+          <img class="zoomable" src="./images/nlp_cortex_1.webp" alt="Cortex Ledger hero screen" data-caption="Cortex Ledger - Documents hold answers worth trusting" />
+          <img class="zoomable" src="./images/nlp_cortex_2.webp" alt="Cortex Ledger routing and cost analytics" data-caption="Cortex Ledger - Model Routing, Latency &amp; Cost Telemetry" />
+          <img class="zoomable" src="./images/nlp_cortex_3.webp" alt="Cortex Ledger local document ingestion" data-caption="Cortex Ledger - Local PDF, TXT &amp; Markdown Ingestion" />
+          <img class="zoomable" src="./images/nlp_cortex_4.webp" alt="Cortex Ledger Golden Dataset evaluation runner" data-caption="Cortex Ledger - Automated Evaluation Runner &amp; Pass-Rate Trend" />
+        </div>
+
+        <ul class="mono-bullets nlp-theme">
+          <li>Developed Cortex Ledger, a fully offline, privacy-first AI knowledge platform using RAG.</li>
+          <li>Built the backend with FastAPI and the frontend with React, TypeScript, Vite, and Tailwind CSS.</li>
+          <li>Implemented local ingestion of PDF, TXT, and Markdown documents.</li>
+          <li>Added document chunking, embeddings, and ChromaDB with SQLite (WAL) for storage.</li>
+          <li>Combined vector search, BM25, and cross-encoder reranking for hybrid retrieval.</li>
+          <li>Integrated Ollama with Llama 3.1:8B and Phi-3 Mini for local LLM inference.</li>
+          <li>Developed intelligent model routing, token tracking, latency monitoring, cost estimation, and query logging.</li>
+          <li>Generated AI answers with source citations from relevant document chunks.</li>
+          <li>Built an automated evaluation framework with Golden Datasets, regression testing, and accuracy scoring.</li>
+          <li>Designed an interactive UI with Canvas animations, particle effects, and a responsive dark theme.</li>
+          <li>Wrote Pytest end-to-end tests for reliability and system stability.</li>
+          <li>Ensured 100% offline operation with no cloud dependency, providing complete data privacy.</li>
+        </ul>
+      </article>
+
+      <!-- Parse -->
+      <article class="nlp-project" id="nlp-parse">
+        <h2 class="nlp-title">Parse: Ai Cv Screening</h2>
+        <div class="cv-action-center">
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/parse" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View Parse on GitHub
+          </a>
+        </div>
+
+        <div class="parse-grid-top">
+          <img class="zoomable" src="./images/nlp_parse_1.webp" alt="Parse AI CV Screening landing" data-caption="Parse - AI CV Screening Landing View" />
+          <img class="zoomable" src="./images/nlp_parse_2.webp" alt="Parse job criteria configuration" data-caption="Parse - Role, Mandatory &amp; Extra Skills Configuration" />
+        </div>
+        <div class="parse-grid-bottom">
+          <img class="zoomable" src="./images/nlp_parse_3.webp" alt="Parse drag and drop batch resume upload" data-caption="Parse - Drag-and-Drop Batch Resume Ingestion" />
+          <img class="zoomable" src="./images/nlp_parse_4.webp" alt="Parse ranked candidate shortlist dashboard" data-caption="Parse - Ranked Candidate Shortlist Dashboard" />
+          <img class="zoomable" src="./images/nlp_parse_5.webp" alt="Parse PDF/CSV export table" data-caption="Parse - Exported Ranked Shortlist Report" />
+        </div>
+
+        <ul class="mono-bullets nlp-theme">
+          <li><strong>Ingestion:</strong> I built drag-drop batch upload (PDF/DOCX/PNG/JPG) with native text extraction (pdfplumber/python-docx) and an OCR fallback (PaddleOCR + Tesseract, OpenCV pre-processing) for scanned/image CVs.</li>
+          <li><strong>Keyword engine:</strong> HR inputs role, mandatory skills, extra skills &rarr; I run it through spaCy to strip stopwords, then match against CVs with a 4-tier system I designed: exact match &rarr; alias/synonym map &rarr; fuzzy match (rapidfuzz) &rarr; semantic embedding (sentence-transformers).</li>
+          <li><strong>Scoring:</strong> I made it fully deterministic - 1.0 pts mandatory / 0.25 extra / 0.25 repeats / 0.75 semantic - plus a separate seniority axis where the LLM only extracts facts (years/title) into fixed JSON, never scores directly. I combine both through a fixed weighted formula.</li>
+          <li><strong>Ranking:</strong> I use relative normalization (top scorer = 100, everyone else scaled against them) with an AI justification layer that narrates my computed breakdown per candidate, never invents scores.</li>
+          <li><strong>Auth:</strong> I built email/username/password signup+signin with bcrypt/argon2 hashing, httpOnly cookie sessions, rate limiting, and a tab-based UI that swaps to a profile icon (username/email/delete/sign-out) once logged in.</li>
+          <li><strong>UI:</strong> I designed it in Flutter Web with a flat dark editorial system - Poppins, Acid Yellow/Green accents, no gradients or glow - with a ranked dashboard, expandable per-candidate breakdowns, and CSV/PDF export.</li>
+          <li><strong>QA:</strong> I built every feature through self-testing loops, synthetic edge-case CV batches, and locked regression tests before calling anything done.</li>
+        </ul>
+      </article>
+
+      <!-- PDFMind AI -->
+      <article class="nlp-project" id="nlp-pdfmind">
+        <h2 class="nlp-title">PDFMind AI: Full-Stack PDF Chat &amp; Toolkit</h2>
+        <div class="cv-action-center">
+          <a class="icon-action-btn" href="https://github.com/muneebjvd/PdfMindAi" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            View PDFMind AI on GitHub
+          </a>
+        </div>
+
+        <div class="pdfmind-grid">
+          <div class="pdfmind-left">
+            <img class="zoomable" src="./images/nlp_pdfmind_1.webp" alt="PDFMind AI homepage" data-caption="PDFMind AI - Conversational PDF Interface" />
+            <img class="zoomable" src="./images/nlp_pdfmind_2.webp" alt="PDFMind AI built-in PDF tools" data-caption="PDFMind AI - Compress, Merge, and Split PDF Toolkit" />
+          </div>
+          <img class="zoomable" src="./images/nlp_pdfmind_3.webp" alt="PDFMind AI mobile document chat" data-caption="PDFMind AI - Mobile Document Chat &amp; Extraction" />
+        </div>
+
+        <ul class="mono-bullets nlp-theme">
+          <li><strong>PDFMind AI:</strong> A full-stack web application that enables users to interactively chat with PDF documents and perform document manipulation tasks.</li>
+          <li><strong>Conversational AI:</strong> Upload PDFs to ask questions, extract data, and generate summaries using the Groq API (LLaMA 3), Gemini API, and Cerebras API.</li>
+          <li><strong>Responsive Frontend:</strong> A custom mobile + desktop UI built with Vanilla JS/HTML/CSS, featuring dark/light mode and mobile navigation drawers.</li>
+          <li><strong>PDF Toolkit:</strong> Built-in utilities to merge, split, compress, and extract text or images from PDF files using PyMuPDF.</li>
+          <li><strong>User Authentication:</strong> Custom signup/login system with a SQLite database to securely save user sessions and persist chat history across devices.</li>
+          <li><strong>Backend Architecture:</strong> Built with Python and FastAPI for efficient API routing and document processing.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 6: VIDEO EDITING ==================== -->
+  <section id="view-video-editing" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+      </div>
+
+      <div class="vid-fiverr-card">
+        <img class="zoomable" src="./images/vid_fiverr.webp" alt="Fiverr profile @munebjvd with 5.0 rating" data-caption="Fiverr Profile - Muneb (@munebjvd), 5.0-Star Rated Video Editor &amp; Filmmaker" />
+      </div>
+
+      <div class="vid-stars" aria-label="5.0 out of 5 stars rating">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+
+      <div class="vid-bio">
+        <h2>Freelance Video Editor &amp; Filmmaker</h2>
+        <ul>
+          <li>Managed a highly-rated freelance profile on Fiverr, maintaining a 5.0-star rating while delivering custom video projects for global clients.</li>
+          <li>Collaborated directly with YouTube creators to edit engaging channel content, focusing on pacing, transitions, and audience retention.</li>
+          <li>Partnered with professors at Information Technology University (ITU) to film and edit local university events, lectures, and academic content.</li>
+          <li>Handled end-to-end post-production, including color grading, visual effects, and text design to create polished final videos.</li>
+        </ul>
+      </div>
+
+      <div class="vid-proof-grid">
+        <img class="zoomable" src="./images/vid_client.webp" alt="Client delivery and invoice confirmation" data-caption="Client Project Delivery &amp; Service Invoice" />
+        <img class="zoomable" src="./images/vid_ieee.webp" alt="IEEE Certificate of Media Coverage" data-caption="IEEE Certificate of Media Coverage - Presented to M Muneeb Javed" />
+      </div>
+
+      <div class="vid-nasa-card">
+        <img class="zoomable" src="./images/vid_nasa.webp" alt="NASA International Space Apps Challenge 2024 Galactic Problem Solver Certificate" data-caption="2024 NASA International Space Apps Challenge - Galactic Problem Solver Certificate" />
+      </div>
+
+      <ul class="vid-highlights">
+        <li>Directed, filmed, and edited dynamic B-roll video to showcase the energy and highlights of the IEEE NUCES 2021 event at FAST Lahore.</li>
+        <li>Earned the "Galactic Problem Solver" certificate at the NASA Space Apps Challenge 2024 for producing an innovative conceptual video exploring a chemosynthetic planet.</li>
+      </ul>
+
+      <div class="vid-socials">
+        <a class="vid-social-btn" href="https://github.com/muneebjvd" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="vid-social-btn fiverr" href="https://fiverr.com/munebjvd" target="_blank" rel="noopener noreferrer">
+          fiverr. /munebjvd &nearr;
+        </a>
+        <a class="vid-social-btn" href="https://instagram.com/muneebjay" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 9: SIDE VENTURES / CERTIFICATES ==================== -->
+  <section id="view-side-ventures" class="view-section">
+    <div class="container">
+      <div class="back-bar">
+        <button class="back-link" data-route="home">&larr; Back to Home</button>
+      </div>
+
+      <h1 class="cert-page-title">Leadership &amp; Campus Involvement</h1>
+
+      <div class="leadership-section">
+        <article class="leadership-card">
+          <div class="leadership-head">
+            <div>
+              <h2 class="leadership-role">YPDC ITU - Event Organizer &amp; Logistics Lead</h2>
+              <div class="leadership-sub">Information Technology University &middot; Campus Societies &amp; Events</div>
+            </div>
+            <a class="icon-action-btn" href="https://instagram.com/ypdcitu" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              @ypdcitu &nearr;
+            </a>
+          </div>
+          <ul class="leadership-list">
+            <li><strong>Large-Scale Event Execution:</strong> Planned and coordinated student engagement initiatives and official university approval proposals alongside society leadership and faculty advisors.</li>
+            <li><strong>Operations &amp; Logistics:</strong> Organized and managed the campus PUBG Tournament.</li>
+            <li><strong>Video Production:</strong> Video editing and video making for society promos and event coverage.</li>
+            <li><strong>Digital Marketing:</strong> Instagram marketing and social media handling.</li>
+            <li><strong>ITU Sports Fest:</strong> FIFA Head leading the inter-campus FIFA competition.</li>
+            <li><strong>ITU Baithak Society:</strong> Social Debates organizer and participant.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h2 class="cert-page-title">Certificates</h2>
+
+      <div class="cert-list">
+        <!-- 1. Deloitte -->
+        <div class="cert-row">
+          <div class="cert-num">1.</div>
+          <article class="cert-card">
+            <img class="zoomable" src="./images/cert_deloitte_top.webp" alt="Deloitte Data Analytics Job Simulation Certificate" data-caption="Deloitte - Data Analytics Job Simulation Certificate of Completion (Forage)" />
+            <div class="deloitte-bottom">
+              <img class="zoomable" src="./images/cert_deloitte_skills.webp" alt="Skills learned in Deloitte simulation" data-caption="Skills Learned - Data Analysis, Forensic Technology, Data Modeling, Visualization &amp; Web Security" />
+              <img src="./images/cert_deloitte_badge.webp" alt="Completion badge" />
+            </div>
+            <div class="cert-meta-bar">
+              <span class="cert-caption">Deloitte - Data Analytics Job Simulation (Forage)</span>
+              <a class="cert-verify-link" href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6a46890c0d1118f13640b2bf_1783010519365_completion_certificate.pdf" target="_blank" rel="noopener noreferrer">
+                Open Official Certificate PDF &nearr;
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 2. The Earth Needs Love -->
+        <div class="cert-row">
+          <div class="cert-num">2.</div>
+          <article class="cert-card">
+            <img class="zoomable" src="./images/cert_earth.webp" alt="The Earth Needs Love Certificate of Participation" data-caption="The Earth Needs Love - Certificate of Participation (Earth Day 2022)" />
+            <div class="cert-meta-bar">
+              <span class="cert-caption">The Earth Needs Love - Certificate of Participation (Earth Day 2022)</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3. Airman's Ground / NASA Space Apps Lahore -->
+        <div class="cert-row">
+          <div class="cert-num">3.</div>
+          <article class="cert-card">
+            <img class="zoomable" src="./images/cert_nasa_best.webp" alt="Best Solution Proposed Certificate - NASA Space Apps Lahore" data-caption="Airman's Ground - Best Solution Proposed (Team Stoics from ITU, NASA Space Apps Lahore, Oct 2024)" />
+            <div class="cert-meta-bar">
+              <span class="cert-caption">NASA Space Apps Challenge Lahore - Best Solution Proposed (Team Stoics, ITU)</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4. Michigan State University Coursera -->
+        <div class="cert-row">
+          <div class="cert-num">4.</div>
+          <article class="cert-card">
+            <img class="zoomable" src="./images/cert_msu.webp" alt="Michigan State University Pixel Art for Video Games Certificate" data-caption="Michigan State University (Coursera) - Completion Certificate for Pixel Art for Video Games" />
+            <div class="cert-meta-bar">
+              <span class="cert-caption">Michigan State University (Coursera) - Pixel Art for Video Games</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>M Muneeb Javed &middot; BS Computer Engineering, ITU (2023–2027)</span>
+      <div class="footer-links">
+        <a href="mailto:muneebjay@gmail.com">muneebjay@gmail.com</a>
+        <a href="https://github.com/muneebjvd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/mmuneebjaved" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://instagram.com/muneebjay" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://fiverr.com/munebjvd" target="_blank" rel="noopener noreferrer">Fiverr</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- CUSTOM ZOOM ARROW CURSOR (IMAGE HOVER ONLY) -->
+  <div class="zoom-cursor" id="zoomCursor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <polyline points="9 21 3 21 3 15"></polyline>
+      <line x1="21" y1="3" x2="14" y2="10"></line>
+      <line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+  </div>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script>
+    (function () {
+      const VALID_ROUTES = [
+        'home',
+        'game-dev',
+        'embedded',
+        'app-software',
+        'ai-ml',
+        'ai-cv',
+        'ai-nlp',
+        'video-editing',
+        'side-ventures'
+      ];
+
+      const ROUTE_TITLES = {
+        'home': 'Muneeb - Home',
+        'game-dev': 'Muneeb - Game Dev',
+        'embedded': 'Muneeb - Embedded & Hardware',
+        'app-software': 'Muneeb - App & Software',
+        'ai-ml': 'Muneeb - AI & ML',
+        'ai-cv': 'Muneeb - Computer Vision',
+        'ai-nlp': 'Muneeb - NLP & RAG',
+        'video-editing': 'Muneeb - Video Editing',
+        'side-ventures': 'Muneeb - Side Ventures'
+      };
+
+      const views = {};
+      VALID_ROUTES.forEach((route) => {
+        const el = document.getElementById('view-' + route);
+        if (el) views[route] = el;
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+      const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+      const zoomCursor = document.getElementById('zoomCursor');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toastEl = document.getElementById('toast');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      function openMobileMenu() {
+        if (mobileDrawer && mobileMenuBtn) {
+          mobileDrawer.classList.add('open');
+          if (drawerBackdrop) drawerBackdrop.classList.add('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      function closeMobileMenu() {
+        if (mobileDrawer && mobileMenuBtn) {
+          mobileDrawer.classList.remove('open');
+          if (drawerBackdrop) drawerBackdrop.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      function navigate(route, targetId, pushHash = true) {
+        if (!VALID_ROUTES.includes(route)) route = 'home';
+
+        document.title = ROUTE_TITLES[route] || 'Muneeb - Home';
+
+        Object.entries(views).forEach(([key, el]) => {
+          el.classList.toggle('active', key === route);
+        });
+
+        // Update nav active states (highlight AI/ML when on ai-cv or ai-nlp)
+        const navMatch = (route === 'ai-cv' || route === 'ai-nlp') ? 'ai-ml' : route;
+        document.querySelectorAll('.site-nav .nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.route === navMatch);
+        });
+        document.querySelectorAll('.mobile-drawer .nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.route === route);
+        });
+
+        closeMobileMenu();
+
+        if (pushHash) {
+          try {
+            history.replaceState(null, '', '#' + route);
+          } catch (_) {
+            window.location.hash = route;
+          }
+        }
+
+        if (targetId) {
+          requestAnimationFrame(() => {
+            const target = document.getElementById(targetId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      // Route click delegation
+      document.addEventListener('click', (e) => {
+        const routeEl = e.target.closest('[data-route]');
+        if (routeEl) {
+          e.preventDefault();
+          navigate(routeEl.dataset.route, routeEl.dataset.target || null);
+          return;
+        }
+
+        const scrollEl = e.target.closest('[data-scroll]');
+        if (scrollEl) {
+          e.preventDefault();
+          const target = document.getElementById(scrollEl.dataset.scroll);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
+        const zoomImg = e.target.closest('img.zoomable');
+        if (zoomImg && lightbox && lightboxImg) {
+          lightboxImg.src = zoomImg.src;
+          lightboxImg.alt = zoomImg.alt || '';
+          if (lightboxCaption) {
+            lightboxCaption.textContent = zoomImg.dataset.caption || zoomImg.alt || '';
+          }
+          lightbox.classList.add('open');
+        }
+      });
+
+      // Side menu toggle + backdrop & close button
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => {
+          if (mobileDrawer.classList.contains('open')) {
+            closeMobileMenu();
+          } else {
+            openMobileMenu();
+          }
+        });
+      }
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeMobileMenu);
+      if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeMobileMenu);
+
+      // Error 4-0-4 Winner Trophy button opens crystal trophy in Lightbox
+      const trophyBtn = document.getElementById('error404TrophyBtn');
+      const trophyImg = document.getElementById('error404TrophyImg');
+      if (trophyBtn && trophyImg && lightbox && lightboxImg) {
+        trophyBtn.addEventListener('click', () => {
+          lightboxImg.src = trophyImg.src;
+          lightboxImg.alt = trophyImg.alt;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = 'GDG CodeRush 2026 - 1st Prize Winner of Game Jam Trophy · Muhammad Muneeb Javed (ITU)';
+          }
+          lightbox.classList.add('open');
+        });
+      }
+
+      // Lightbox closing
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove('open');
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeMobileMenu();
+        }
+      });
+
+      // Copy email with fallback
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'muneebjay@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              () => showToast('Email copied: ' + email),
+              () => fallbackCopy(email)
+            );
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Email copied: ' + text);
+        } catch (_) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Scroll-to-top button
+      if (scrollTopBtn) {
+        window.addEventListener('scroll', () => {
+          scrollTopBtn.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+
+        scrollTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // Sync with hash changes
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (VALID_ROUTES.includes(hash)) {
+          navigate(hash, null, false);
+        }
+      });
+
+      // Subtle reactive ambient glow following cursor on Home hero
+      ['view-home', 'view-ai-ml', 'view-ai-cv'].forEach((vid) => {
+        const viewEl = document.getElementById(vid);
+        if (!viewEl) return;
+        viewEl.addEventListener('pointermove', (e) => {
+          const x = (e.clientX / window.innerWidth) * 100;
+          const y = (e.clientY / window.innerHeight) * 100;
+          viewEl.style.setProperty('--mx', x.toFixed(1) + '%');
+          viewEl.style.setProperty('--my', y.toFixed(1) + '%');
+          viewEl.style.setProperty('--spot-opacity', '1');
+        }, { passive: true });
+        viewEl.addEventListener('pointerleave', () => {
+          viewEl.style.setProperty('--spot-opacity', '0');
+        }, { passive: true });
+      });
+
+      // Dynamic width < height Portrait & Compact Mobile Mode detection
+      function syncPortraitMode() {
+        const isPortrait = window.innerWidth < window.innerHeight;
+        const isCompact = window.innerWidth <= 760;
+        document.documentElement.classList.toggle('is-portrait', isPortrait);
+        document.documentElement.classList.toggle('is-compact', isCompact);
+      }
+      syncPortraitMode();
+      window.addEventListener('resize', syncPortraitMode, { passive: true });
+      window.addEventListener('orientationchange', syncPortraitMode, { passive: true });
+
+      // Custom Zoom Arrow Cursor (appears ONLY when hovering img.zoomable)
+      const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (zoomCursor && isFinePointer) {
+        let activeZoomImg = null;
+        document.addEventListener('pointermove', (e) => {
+          const hovered = e.target.closest && e.target.closest('img.zoomable');
+          if (hovered && !lightbox.classList.contains('open')) {
+            activeZoomImg = hovered;
+            zoomCursor.style.transform = `translate3d(${e.clientX - 28}px, ${e.clientY - 28}px, 0) scale(1)`;
+            zoomCursor.classList.add('visible');
+          } else if (activeZoomImg) {
+            activeZoomImg = null;
+            zoomCursor.classList.remove('visible');
+          }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+          activeZoomImg = null;
+          zoomCursor.classList.remove('visible');
+        }, { passive: true });
+
+        document.addEventListener('click', () => {
+          zoomCursor.classList.remove('visible');
+        });
+      }
+
+      // Rich scroll-based reveal for text, headings, bullets, and project blocks
+      const revealSelector = [
+        '.summary-header',
+        '.summary-body p',
+        '.summary-list li',
+        '.bento-card',
+        '.game-tile',
+        '.error404-media',
+        '.error404-spotlight > div:last-child',
+        '.emb-hero-title',
+        '.emb-index',
+        '.emb-summary-box',
+        '.emb-project',
+        '.app-project-head',
+        '.app-bullets-wrap',
+        '.aiml-tier',
+        '.aiml-branch',
+        '.cv-project',
+        '.nlp-project',
+        '.vid-fiverr-card',
+        '.vid-bio',
+        '.vid-proof-grid',
+        '.vid-nasa-card',
+        '.vid-highlights',
+        '.leadership-card',
+        '.app-section-banner',
+        '.cert-row'
+      ].join(', ');
+
+      const revealTargets = document.querySelectorAll(revealSelector);
+      revealTargets.forEach((el) => el.classList.add('reveal'));
+
+      let revealObserver = null;
+      if ('IntersectionObserver' in window) {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+      }
+
+      function triggerRevealsInView(route) {
+        const activeView = views[route];
+        if (!activeView) return;
+        const items = activeView.querySelectorAll('.reveal');
+        let visibleIdx = 0;
+        items.forEach((el) => {
+          el.classList.remove('revealed');
+          if (revealObserver) {
+            revealObserver.unobserve(el);
+            revealObserver.observe(el);
+          } else {
+            el.classList.add('revealed');
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.92) {
+            const delay = Math.min(visibleIdx * 55, 320);
+            visibleIdx++;
+            setTimeout(() => el.classList.add('revealed'), delay);
+          }
+        });
+      }
+
+      // Hook reveals into route changes
+      const origNavigate = navigate;
+      navigate = function (route, targetId, pushHash = true) {
+        origNavigate(route, targetId, pushHash);
+        requestAnimationFrame(() => triggerRevealsInView(VALID_ROUTES.includes(route) ? route : 'home'));
+      };
+
+      // Initial route from hash
+      const initialHash = window.location.hash.replace('#', '');
+      navigate(VALID_ROUTES.includes(initialHash) ? initialHash : 'home', null, false);
+    })();
+  </script>
+</body>
+</html>
