@@ -5034,6 +5034,39 @@
         requestAnimationFrame(() => triggerRevealsInView(VALID_ROUTES.includes(route) ? route : 'home'));
       };
 
+      // Polite idle background preloader (2 images at a time, after Home finishes loading)
+      function startBackgroundPreload() {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
+          return;
+        }
+        const urls = [];
+        const seen = new Set();
+        document.querySelectorAll('img[data-src]').forEach((img) => {
+          const u = img.dataset.src;
+          if (u && !seen.has(u) && img.id !== 'error404TrophyImg') {
+            seen.add(u);
+            urls.push(u);
+          }
+        });
+        let cursor = 0;
+        const concurrency = 2;
+        function next() {
+          if (cursor >= urls.length) return;
+          const url = urls[cursor++];
+          const pre = new Image();
+          pre.decoding = 'async';
+          pre.onload = pre.onerror = () => setTimeout(next, 60);
+          pre.src = url;
+        }
+        for (let i = 0; i < concurrency; i++) next();
+      }
+
+      window.addEventListener('load', () => {
+        const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
+        setTimeout(() => schedule(startBackgroundPreload), 1200);
+      }, { once: true });
+
       // Initial route from hash
       const initialHash = window.location.hash.replace('#', '');
       navigate(VALID_ROUTES.includes(initialHash) ? initialHash : 'home', null, false);
