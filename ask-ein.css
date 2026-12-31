@@ -1,0 +1,49 @@
+#ein-open,#ein{font-family:var(--font-body);color:#241d20;position:fixed;right:clamp(16px,2vw,36px);bottom:calc(20px + env(safe-area-inset-bottom));background:#fbf7f1}
+#ein-open{z-index:115;display:flex;align-items:center;gap:13px;font-size:15px;font-weight:600;line-height:1;height:50px;padding:0 18px;border-radius:8px;box-shadow:0 6px 30px #0004;transition:transform .2s,background .2s}
+#ein-open svg:first-child{color:#963352}
+#ein-open svg:last-child{margin-left:6px}
+#ein-open:hover{background:white;transform:translateY(-3px)}
+body:has(#ein[open]){overflow:hidden}
+body:has(#ein[open],.lightbox.open,.mobile-drawer.open) #ein-open{visibility:hidden}
+#ein{margin:0;left:auto;top:auto;border:none;width:min(428px,calc(100vw - 32px));height:min(665px,calc(100dvh - 98px));max-width:none;max-height:none;border-radius:15px;box-shadow:0 25px 100px #0006;overflow:hidden;text-align:left}
+#ein::backdrop{background:#0d090c50}
+#ein :focus-visible,#ein-open:focus-visible{outline:2px solid #a34462;outline-offset:-2px}
+#ein .ein-frame{display:flex;flex-direction:column;height:100%}
+#ein header{display:flex;align-items:center;gap:2px;border-bottom:1px solid #23121922;padding:12px 14px 12px 24px}
+#ein h2{margin-right:auto;font:600 17px var(--font-sans);letter-spacing:-.04em}
+#ein header button,#ein-form button{display:grid;place-items:center;width:42px;height:42px;border-radius:7px;flex-shrink:0}
+#ein header button:hover{background:#2415220d}
+#ein-scroll{overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;padding:22px 24px 10px}
+#ein-intro p{font:normal clamp(38px,5.8vh,52px)/.98 Georgia,serif;letter-spacing:-.055em;margin:10px 0 16px}
+#ein-intro i{color:#963352}
+#ein-intro span{font:400 14px/1.55 var(--font-body);color:#695f5d;display:block;max-width:310px}
+#ein-starters{margin:26px 0 8px}
+#ein-starters button{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #23121924;font-size:14px;font-weight:500;line-height:1.45;padding:15px 0}
+#ein-starters button:after{content:'↗';font-size:17px;color:#963352}
+#ein-starters button:hover,#ein-log button:hover{color:#963352}
+#ein-log{font-size:15px;line-height:1.6;overflow-wrap:anywhere;user-select:text}
+#ein-log p{white-space:pre-line}
+#ein-log .ein-q{margin:6px 0 17px auto;width:fit-content;max-width:90%;background:#ede5de;padding:10px 14px;border-radius:13px 13px 2px 13px}
+#ein-log .ein-a{margin:0 0 26px}
+#ein-log .ein-a:before{display:block;content:'Ein';font:italic 20px Georgia,serif;color:#8b2e4d;margin-bottom:5px}
+#ein-log button,#ein-log a{display:inline-block;background:none;font:500 13px/1.4 var(--font-body);color:#84334c;text-align:left;text-decoration:underline;text-underline-offset:4px;margin:4px 16px 0 0;padding:8px 0}
+#ein-form{margin:8px 17px 0;padding:6px 6px 6px 15px;border:1px solid #cfc4bf;background:#fffdfa;border-radius:11px;display:flex;gap:8px;align-items:flex-end}
+#ein-form:focus-within{border-color:#8b2e4d}
+#ein #ein-text{border:0;background:none;resize:none;min-width:0;flex:1;color:#241d20;font:400 16px/22px var(--font-body);padding:10px 0;outline:0;user-select:text}
+#ein-form button{background:#752843;color:white}
+#ein-form button:disabled{background:#eae3de;color:#847675;cursor:default}
+#ein small{color:#6c6261;font-size:11px;text-align:center;padding:10px 0 14px}
+.site-footer{padding-bottom:82px}
+@media(max-width:600px),(max-height:490px){
+#ein{top:var(--ein-y,0px);right:0;bottom:auto;width:100%;height:var(--ein-h,100dvh);border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#ein-open{height:46px;padding:0 13px;font-size:14px;gap:9px;bottom:calc(14px + env(safe-area-inset-bottom))}
+#ein-open svg:last-child{display:none}
+#ein-scroll{padding:16px 20px 6px}
+#ein header{padding:7px 12px 7px 20px}
+#ein small{padding:7px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+#ein[open]{animation:ein-in .24s cubic-bezier(.2,.75,.2,1)}
+@keyframes ein-in{from{opacity:0;transform:translateY(12px)}}
+}
+.scroll-top-btn{bottom:calc(85px + env(safe-area-inset-bottom))}
