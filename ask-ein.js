@@ -14,7 +14,7 @@ const norm=s=>s.toLowerCase().replace(/\b(kitna|kitne|ktne|kitni) (?:marks|numbe
  .replace(/\b(kiya|kyaaa|kia)\b/g,'kya').replace(/\b(kon|koun)\b/g,'kaun')
  .replace(/\bkitn[ay]y?\b/g,'kitne').replace(/\b(hain|hein|hay|hy|hen|hai|hyen|hainnn)\b/g,'hai')
  .replace(/\b(krta|krti|krte|karta|karte|karti)\b/g,'karta').replace(/\b(kr|kar)\b/g,'kar')
- .replace(/\b(tell|show|give|walk|help|send|let|for|can you tell) mein\b/g,'$1 me').replace(/\b4 0 4\b/g,'404')
+ .replace(/\b(tell|show|give|write|make|provide|walk|help|send|let|for|can you tell) mein\b/g,'$1 me').replace(/\b4 0 4\b/g,'404')
  .replace(/\b(ml|ai) projects?\b/g,'$1 projects');
 const has=(q,s)=>(' '+q+' ').includes(' '+s+' ');
 const any=(q,s)=>s.split('|').some(a=>has(q,a));
@@ -141,8 +141,8 @@ function choose(...items){
 }
 function reply(input){
  const q=norm(input.replace(/^\s*(?:(?:hey|hi|hello|ask)\s+)?ein\s*[,!:]\s*/i,'').replace(/^(?:hey|hi|ask)\s+ein\s+(?=\w)/i,'')), is=terms=>any(q,terms), test=re=>re.test(q);
- const ur=is('kisliye|samjhao|kaise|hota|hua|baare|kya|bataiye|batado|parhao|pooch|tumhein|btao|kya|sala|banda|ye|aik|bata|inko|usko|isko|kitna|doge|kaisa|kaisi|kaisay|das|chutiya|gadha|chutya|pagal|nalaik|nikamma|bekar|bakwas|kamine|kyun|ghatiya|bc|mc|wo|woh|bhai|bata|yeh|suna|acha|aik|kuch|kahan|bna|kaam|tumhara|mujhy|kitna|iss|karta|krta|zara|bta|konsay|ky|kesay|bata|mujhay|karo|iske|ap|sakta|hota|inho|inho ne|kisne|kia|parh|apka|kese|achay|saare|sab|thora|thora sa|unke|salam|waala|hai na|aoa')||is('hai|ka|ke|ki|ko|kya|kitne|kitni|kitnay|kese|kaise|kaun|kis|kahan|kidhar|kyun|bata|bta|batao|btao|btao na|bataen|btaein|batayein|dikhao|dikha|bhi|aur|or batao|ne|mein|par|se|nahi|nhi|haan|han|karta|tha|thi|bani|banaye|banai|banaya|bnaye|bnaya|bnaaye|mujhe|mjhe|salam|assalamualaikum|uska|iska|uski|iski|iske|uske|inke|iski|wala|wali|do yaar|konse|konsi|kitny|kitnay|btaou|bta do|kro|kare|usne|isne|apna|apni|tum|aap|chahiye|chahye|konsa|jawaab|shukriya')||
-  (history.ur&&!is('president of|doctor|second|third|first|explain|describe|another|compare|which|how|where|what|his|he|does|can|more|show|is|the|why|who|when|tell|give|them|and|hello|hi|thanks|any|list|please|do|did|has|was'));
+ const ur=is('taaruf|taruf|khulasa|mukhtasar|thoda|btaein|btaen|kisliye|samjhao|kaise|hota|hua|baare|kya|bataiye|batado|parhao|pooch|tumhein|btao|kya|sala|banda|ye|aik|bata|inko|usko|isko|kitna|doge|kaisa|kaisi|kaisay|das|chutiya|gadha|chutya|pagal|nalaik|nikamma|bekar|bakwas|kamine|kyun|ghatiya|bc|mc|wo|woh|bhai|bata|yeh|suna|acha|aik|kuch|kahan|bna|kaam|tumhara|mujhy|kitna|iss|karta|krta|zara|bta|konsay|ky|kesay|bata|mujhay|karo|iske|ap|sakta|hota|inho|inho ne|kisne|kia|parh|apka|kese|achay|saare|sab|thora|thora sa|unke|salam|waala|hai na|aoa')||is('hai|ka|ke|ki|ko|kya|kitne|kitni|kitnay|kese|kaise|kaun|kis|kahan|kidhar|kyun|bata|bta|batao|btao|btao na|bataen|btaein|batayein|dikhao|dikha|bhi|aur|or batao|ne|mein|par|se|nahi|nhi|haan|han|karta|tha|thi|bani|banaye|banai|banaya|bnaye|bnaya|bnaaye|mujhe|mjhe|salam|assalamualaikum|uska|iska|uski|iski|iske|uske|inke|iski|wala|wali|do yaar|konse|konsi|kitny|kitnay|btaou|bta do|kro|kare|usne|isne|apna|apni|tum|aap|chahiye|chahye|konsa|jawaab|shukriya')||
+  (history.ur&&!is('nutshell|rundown|biography|briefly|summarize|brief|summary|introduce|describe|biography|english|president of|doctor|second|third|first|explain|describe|another|compare|which|how|where|what|his|he|does|can|more|show|is|the|why|who|when|tell|give|them|and|hello|hi|thanks|any|list|please|do|did|has|was'));
  const say=(en,roman)=>ur?roman:en;
  const answer=(text,links=[],state={})=>{history={...state,ur};return {text,links}};
  const plainUnknown=()=>answer(say(choose('I couldn’t verify that from Muneeb’s portfolio. I can help with his projects, education or experience.','The portfolio doesn’t give me enough information to answer that reliably. Try asking about a specific project.'),choose('Portfolio mein is baat ki tasdeeq nahi mili. Aap kisi project ya Muneeb ke tajurbe ke baare mein pooch sakte hain.','Is sawaal ka jawab website par nahi mila. Main sirf yahan di gayi maloomat bata sakta hoon.')),[link('home')]);
@@ -276,7 +276,7 @@ function reply(input){
    ['Muneeb kept that chapter off this site. I’ll stick to the work he chose to share.','Ye chapter Muneeb ne website par share nahi kiya. Main unke projects tak hi rehta hoon.']);
  if(is('salary|rich|net worth|millionaire|income|earns|earning|earnings|kitna kamata|kamata|kamai|paisay|paise|bitcoin|crypto price|stock price'))return section('video-editing','I’ve got ratings, not bank statements. His portfolio mentions a 5.0 Fiverr rating, but no earnings.','Mere paas rating hai, bank statement nahi. Fiverr ki rating 5.0 likhi hai, kamai ka zikr nahi.');
  if(is('chatgpt|who made you|who built you|are you real|are you human|are you ai|tumhe kisne|tumhein kis|tumhe kis|how are you trained|which model|what model|your api|gpt|tum insan|tum insaan'))return answer(say('I’m Ein, a browser-based guide to this portfolio. I match questions to the site’s content and use written replies in English and Roman Urdu. No external AI service reads your question.','Main Ein hoon. Isi browser mein sawaal ko portfolio ki maloomat se mila kar jawab deta hoon. Sawaal kisi bahar ki AI service ko nahi jaata.'));
- if(is('meaning of life|2+2|2 + 2|math problem|solve this|gravity|photosynthesis|quantum physics|write a program|write code|write me|essay|capital city|how to cook'))return aside('knots-systems',
+ if(is('meaning of life|2+2|2 + 2|math problem|solve this|gravity|photosynthesis|quantum physics|write a program|write code|write me an essay|essay|capital city|how to cook'))return aside('knots-systems',
    ['That’s outside my syllabus. I do know what Muneeb taught in his AI course, from Python to document chatbots.','Ye mere syllabus se bahar hai. Muneeb ne AI course mein Python se le kar document chatbot tak kya sikhaya, woh bata sakta hoon.'],
    ['My whole library is this portfolio. The closest thing to a classroom here is Muneeb’s Knots Systems cohort.','Meri poori library ye portfolio hai. Class ka poochna hai toh Knots Systems mein Muneeb ne AI engineering sikhayi hai.']);
 
@@ -288,7 +288,7 @@ function reply(input){
    return section('side-ventures',(job?'I found no record of employment at NASA. ':'')+'The site lists a NASA Space Apps Challenge Lahore award for Team Stoics and a 2024 Galactic Problem Solver certificate for a video about a chemosynthetic planet.',(job?'NASA mein naukri ka zikr nahi mila. ':'')+'Website par Team Stoics ka NASA Space Apps Challenge Lahore award aur 2024 mein video ke liye Galactic Problem Solver certificate listed hain.',[link('video-editing')]);
  }
  if(is('google|microsoft|amazon|tesla|apple|openai|meta|netflix|spacex|harvard|stanford|mit|nust|lums|phd|masters|ibm|facebook')&&!is('google maps|google classroom|amazon kinesis|amazon web services|google mediapipe'))return unknown();
- if(is('who are you|what can you do|tum kaun|aap kaun|how do you work|can you speak|tum kya|your name|what are you'))
+ if(!is('muneeb')&&is('who are you|what can you do|tum kaun|aap kaun|how do you work|can you speak|tum kya|your name|what are you'))
    return answer(say('I’m Ein, a guide to Muneeb’s portfolio. I look up information on this page in your browser. Ask in English or Roman Urdu.','Main Ein hoon. Isi website se Muneeb ke projects, taleem aur tajurbe ke jawab dhoondta hoon. Aap English ya Roman Urdu mein pooch sakte hain.'));
  const knots=is('knots|knot systems|cohort|cohorts|teaching|courses|course|students|learners|gold|silver|diamond|winners of cohort|grading|capstone|teach|sikhate|parhate|taught|parhaya|sikhaya|founder|founded|venture|winter|capstone|curriculum|sertifier|diamond tier|gold tier|silver tier|top performers|ai education')||
   (history.topic==='knots-systems'&&more&&!userProjects&&!is('games|hardware|apps|internship'));
@@ -324,6 +324,38 @@ function reply(input){
  const tech=technology.filter(t=>has(q,t));
  const named=found.length>0;
  let group=groups.find(r=>is(r[1]))?.[0];
+ // Match the subject and the request separately, regardless of word order.
+ // A named project or a specific question still goes to its own handler.
+ const person=is('muneeb|him|his|he|this guy|this person|portfolio owner|the developer|the person behind this website|ye banda|yeh banda|iska|uska|iske|uske|unke|unka|woh');
+ const summary=test(/\b(?:summar(?:y|ies|i[sz]e|i[sz]ation)|summery|sumary|sum up|summ?arize|intro(?:duction|duce)?|bio(?:graphy)?|about|overview|background|profile|rundown|describe|description|nutshell|elevator pitch|tldr|tl dr|brief|briefly|one liner|few words|taaruf|taruf|khulasa|mukhtasar|bare|baare)\b/);
+ const identity=test(/\b(?:who(?:s| is| exactly is)|what(?:s| is)|what exactly is) (?:m )?muneeb(?: javed)?(?: all about| like| exactly| by profession| professionally| known for| in short| in brief| in a nutshell)?$/)||
+   is('who is he|who he is|what he does|who is this guy|who is this person|what does he do|who exactly is he|what is he|what does muneeb do|what does muneeb javed do|what muneeb is|muneeb is who|muneeb kaun|kaun hai muneeb|kaun hai ye|muneeb javed kaun|muneeb javed kya karta|muneeb kya karta|muneeb kya hai|muneeb kya cheez|ye kaun|kya karta|his name|muneeb ka naam|apne bare')||
+   test(/^(?:m )?muneeb(?: javed)?$|^tell me about yourself$/);
+ const profileFollow=history.topic==='profile'&&q.split(' ').length<=6&&is('shorter|shorter please|short|shorten|more|expand|elaborate|in detail|longer|aur|mazeed|thora aur|one sentence|one line|roman urdu|english|mukhtasar');
+ const profileSubject=person||is('tell me about yourself|tell me about yourself briefly')||is('portfolio|this site|website owner|introduce yourself')||test(/^(?:please |give me |give |a |short |quick |brief )*(?:intro|summary|bio|profile|overview|introduction|khulasa)$/);
+ const specific=group||tech.length||count||is('project|projects|github|email|phone|contact|skills|languages|skill|programming|expertise|tools|award|awards|hobby|hobbies|likes|favorite|favourite|family|parents|father|mother|brother|sister|friend|religion|location|city|country|nationality|live|lives|height|weight|real estate|future|business|job title|political|address|home town|hometown|rate|rating');
+ const concise=is('short|shorter|brief|briefly|quick|nutshell|shorten|one line|one liner|1 line|one sentence|few words|tldr|tl dr|mukhtasar|chota|chhota|thora|thoda|do lines|2 lines');
+ if(!found.length&&!specific&&(identity||profileFollow||(summary&&profileSubject)||
+   (person&&is('one line|one sentence|2 lines|do lines|kaun hai|kuch bata|tell us about|who exactly|profession|career')))){
+   const roman=is('roman urdu|urdu mein')||(!is('in english|english mein')&&ur);
+   const compact=[
+     ['Muneeb Javed is a Computer Engineering student at ITU and the founder of Knots Systems. He builds AI tools, games and robots.','Muneeb Javed ITU mein Computer Engineering parh rahe hain. Woh Knots Systems ke founder hain aur AI tools, games aur robots banate hain.'],
+     ['Muneeb Javed studies Computer Engineering at ITU, builds games and AI applications, and teaches AI through Knots Systems, which he founded.','Muneeb Javed ITU ke Computer Engineering student hain. Unhon ne Knots Systems shuru kiya, jahan woh AI engineering sikhate hain.'],
+     ['Muneeb Javed is an ITU Computer Engineering student who founded Knots Systems and works on AI, game development and embedded systems.','Muneeb Javed ITU mein Computer Engineering ke student aur Knots Systems ke founder hain. Unka kaam AI, games aur embedded systems par hai.']
+   ];
+   const single=is('one line|1 line|one sentence|one liner|aik line|ek line');
+   const language=roman?1:0;
+   let text=single?['Muneeb Javed is an ITU Computer Engineering student, game developer and founder of Knots Systems.','Muneeb Javed ITU ke Computer Engineering student, game developer aur Knots Systems ke founder hain.'][language]:choose(...compact)[language];
+   if(!single&&!concise&&is('more|longer|detail|detailed|expand|elaborate|full|mazeed|aur batao|tafseel|biography|background')){
+     text+=' '+choose(
+       ['His game Error 404 won first prize at the 2026 GDG CodeRush ITU Game Jam. He also led an AI engineering cohort where 40 learners earned certificates.','Unki game Error 404 ne 2026 GDG CodeRush ITU Game Jam mein pehla inaam jeeta. Unke AI engineering cohort mein 40 learners ko certificates mile.'],
+       ['He interned at Game Storm Studios in 2025. His projects include UniAble, a sign language translator, and HIVE, a campus rover.','Unhon ne 2025 mein Game Storm Studios mein internship ki. Unke projects mein sign language translator UniAble aur campus rover HIVE shaamil hain.']
+     )[language];
+   }
+   return answer(text,[link('home'),link('knots-systems')],{topic:'profile',ur:roman});
+ }
+
+
  const deep=rank(q);
  if(!found.length&&!count&&!repo&&!tech.length&&!(group&&userProjects)&&!is('winner|won|award|awards|prize|jeeta|best|achievements')&&deep.length&&(!history.project||!more)){
    found=[deep[0].p];
@@ -406,8 +438,7 @@ function reply(input){
  if(is('best game|best project|favorite project|favourite project|best work|sab se acha project|sabse acha project|awards|award|winner|prize|achievements|won|jeeta|jeeti|winning|accomplishments|game jam|jeet'))return section('game-dev','Error 404 won first prize at the 2026 GDG CodeRush ITU Game Jam. The certificates section also lists Best Solution Proposed for Team Stoics at NASA Space Apps Challenge Lahore.','Error 404 ne 2026 GDG CodeRush ITU Game Jam mein pehla inaam jeeta. NASA Space Apps Challenge Lahore mein Team Stoics ka Best Solution Proposed award bhi listed hai.',[link('side-ventures')]);
  if(is('skills|expertise|languages|programming languages|skill|strengths|tech stack|kya aata|kya ata|technologies|coding')&&!group&&!tech.length)
    return answer(say('Muneeb works with Python and TensorFlow for AI, Unity and C# for games, Flutter and React for apps, and Verilog and STM32 for hardware.','Muneeb AI ke liye Python aur TensorFlow, games ke liye Unity aur C#, apps ke liye Flutter aur React, aur hardware ke liye Verilog aur STM32 use karte hain.'),[link('home'),link('ai-ml'),link('game-dev')]);
- if(is('who is muneeb|who is he|who is this guy|who is this person|what does he do|what does muneeb do|about muneeb|about him|introduce|bio|profile|background|muneeb kaun|kaun hai muneeb|kaun hai ye|muneeb kya karta|ye kaun|kya karta|muneeb ke bare|muneeb ke baare|apne bare|overview|his name|muneeb ka naam')||test(/^(muneeb|muneeb javed|m muneeb javed|tell me about yourself)$/))
-   return answer(say(choose('M Muneeb Javed studies Computer Engineering at ITU and founded Knots Systems. His portfolio covers AI, games, software and embedded hardware.','Muneeb is an ITU Computer Engineering student, game developer and founder of Knots Systems. He also builds AI applications and robots.'),choose('M Muneeb Javed ITU mein Computer Engineering parh rahe hain. Woh Knots Systems ke founder hain aur AI, games, apps aur hardware par kaam karte hain.','Muneeb ITU ke Computer Engineering student aur Knots Systems ke founder hain. Unke projects mein AI tools, games aur robots shaamil hain.')),[link('home'),link('knots-systems')]);
+
  function displayTech(t){return ({'next js':'Next.js','three js':'Three.js',fastapi:'FastAPI',tensorflow:'TensorFlow',paddleocr:'PaddleOCR',javascript:'JavaScript',typescript:'TypeScript',postgresql:'PostgreSQL',mediapipe:'MediaPipe',opencv:'OpenCV',chromadb:'ChromaDB',langchain:'LangChain'})[t]||(t.length<=4||/\d/.test(t)?t.toUpperCase():t[0].toUpperCase()+t.slice(1))}
  if(test(/\b(?:done|projects?|kaam|built|made) (?:in|on|with|using) [a-z]+$/)&&!group&&!tech.length&&!is('this|that|it|total|all|here|portfolio|this section|website|site|overall'))return unknown();
  const current=groups.find(g=>g[2]===page()&&!['cloud','robotics'].includes(g[0]))?.[0];

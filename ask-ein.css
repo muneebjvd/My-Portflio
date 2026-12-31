@@ -47,3 +47,7 @@ body:has(#ein[open],.lightbox.open,.mobile-drawer.open) #ein-open{visibility:hid
 @keyframes ein-in{from{opacity:0;transform:translateY(12px)}}
 }
 .scroll-top-btn{bottom:calc(85px + env(safe-area-inset-bottom))}
+
+#ein-open .ein-brand,#ein #ein-title{display:inline-flex;align-items:center;gap:6px}
+#ein-open .ein-beta,#ein .ein-beta{font:600 10px/1 var(--font-body);letter-spacing:.025em;color:#873852;align-self:flex-start}
+#ein-open .ein-beta{font-size:9px}

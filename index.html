@@ -539,11 +539,11 @@ setTimeout(() => schedule(startBackgroundPreload), 1200);
 const initialHash = window.location.hash.replace('#', '');
 navigate(VALID_ROUTES.includes(initialHash) ? initialHash : 'home', null, false);
 })();</script><button id="ein-open" aria-haspopup="dialog" aria-controls="ein" type="button">
-<svg viewBox="0 0 26 26" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 5h21l-3 4H0zm0 6h16l-3 4H0zm0 6h21l-3 4H0z"/></svg>Ask Ein
+<svg viewBox="0 0 26 26" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M3 5h21l-3 4H0zm0 6h16l-3 4H0zm0 6h21l-3 4H0z"/></svg><span class="ein-brand">Ask Ein <span class="ein-beta">Beta</span></span>
 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></button>
 <dialog id="ein" aria-labelledby="ein-title">
 <div class="ein-frame">
-<header><h2 id="ein-title">Ask Ein</h2>
+<header><h2 id="ein-title">Ask Ein <span class="ein-beta">Beta</span></h2>
 <button type="button" id="ein-reset" aria-label="New conversation" title="New conversation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5H4v15h15v-8M10 14l1-4L19 2l3 3-8 8z"/></svg></button>
 <button type="button" id="ein-close" aria-label="Close Ask Ein" autofocus><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 4 12 12M16 4 4 16"/></svg></button></header>
 <div id="ein-scroll">
